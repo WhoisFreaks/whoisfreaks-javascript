@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The InetNum model module.
  * @module model/InetNum
- * @version 0.27.0
+ * @version 0.28.0
  */
 class InetNum {
     /**

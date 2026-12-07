@@ -17,7 +17,7 @@ import Subdomain from './Subdomain';
 /**
  * The SubdomainsResponse model module.
  * @module model/SubdomainsResponse
- * @version 0.27.0
+ * @version 0.28.0
  */
 class SubdomainsResponse {
     /**

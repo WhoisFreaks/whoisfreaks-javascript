@@ -21,7 +21,7 @@ import WhoisPerson from './WhoisPerson';
 /**
  * The IpWhoisResponse model module.
  * @module model/IpWhoisResponse
- * @version 0.27.0
+ * @version 0.28.0
  */
 class IpWhoisResponse {
     /**

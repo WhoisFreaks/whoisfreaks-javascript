@@ -19,7 +19,7 @@ import SnapshotStatus from '../model/SnapshotStatus';
 /**
 * DatabasesIPSecurity service.
 * @module api/DatabasesIPSecurityApi
-* @version 0.27.0
+* @version 0.28.0
 */
 export default class DatabasesIPSecurityApi {
 
@@ -96,7 +96,7 @@ export default class DatabasesIPSecurityApi {
 
     /**
      * IP Security Snapshot Status
-     * IP Security Snapshot Status. Returns the file/snapshot described by this operation.
+     * Latest IP security snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
      * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing data of type {@link module:model/SnapshotStatus} and HTTP response
      */
     dbIpSecurityStatusWithHttpInfo(opts) {
@@ -112,7 +112,7 @@ export default class DatabasesIPSecurityApi {
       let formParams = {
       };
 
-      let authNames = ['ApiKeyAuth'];
+      let authNames = [];
       let contentTypes = [];
       let accepts = ['application/json'];
       let returnType = SnapshotStatus;
@@ -134,7 +134,7 @@ export default class DatabasesIPSecurityApi {
 
     /**
      * IP Security Snapshot Status
-     * IP Security Snapshot Status. Returns the file/snapshot described by this operation.
+     * Latest IP security snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
      * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with data of type {@link module:model/SnapshotStatus}
      */
     dbIpSecurityStatus(opts) {

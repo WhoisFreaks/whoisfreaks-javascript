@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The IpLocation model module.
  * @module model/IpLocation
- * @version 0.27.0
+ * @version 0.28.0
  */
 class IpLocation {
     /**

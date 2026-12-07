@@ -18,7 +18,7 @@ import ThreatSource from './ThreatSource';
 /**
  * The RiskCategory model module.
  * @module model/RiskCategory
- * @version 0.27.0
+ * @version 0.28.0
  */
 class RiskCategory {
     /**

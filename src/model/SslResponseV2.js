@@ -17,7 +17,7 @@ import SslCertificate from './SslCertificate';
 /**
  * The SslResponseV2 model module.
  * @module model/SslResponseV2
- * @version 0.27.0
+ * @version 0.28.0
  */
 class SslResponseV2 {
     /**

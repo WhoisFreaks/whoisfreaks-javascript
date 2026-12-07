@@ -17,7 +17,7 @@ import TyposquatSubdomain from './TyposquatSubdomain';
 /**
  * The TyposquatSubdomainsResponse model module.
  * @module model/TyposquatSubdomainsResponse
- * @version 0.27.0
+ * @version 0.28.0
  */
 class TyposquatSubdomainsResponse {
     /**

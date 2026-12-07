@@ -69,16 +69,12 @@ Name | Type | Description  | Notes
 
 Download a sample of the malware threat feed (CSV)
 
+Downloads a fixed sample of the malware threat feed. No API key and no date are needed.
+
 ### Example
 
 ```javascript
 import WhoisFreaks from 'whoisfreaks-js';
-let defaultClient = WhoisFreaks.ApiClient.instance;
-// Configure API key authorization: ApiKeyAuth
-let ApiKeyAuth = defaultClient.authentications['ApiKeyAuth'];
-ApiKeyAuth.apiKey = 'YOUR API KEY';
-// Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
-//ApiKeyAuth.apiKeyPrefix = 'Token';
 
 let apiInstance = new WhoisFreaks.DatabasesThreatFeedApi();
 apiInstance.downloadThreatFeedMalwareSample().then((data) => {
@@ -99,7 +95,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[ApiKeyAuth](../README.md#ApiKeyAuth)
+No authorization required
 
 ### HTTP request headers
 
@@ -163,16 +159,12 @@ Name | Type | Description  | Notes
 
 Download a sample of the phishing threat feed (CSV)
 
+Downloads a fixed sample of the phishing threat feed. No API key and no date are needed.
+
 ### Example
 
 ```javascript
 import WhoisFreaks from 'whoisfreaks-js';
-let defaultClient = WhoisFreaks.ApiClient.instance;
-// Configure API key authorization: ApiKeyAuth
-let ApiKeyAuth = defaultClient.authentications['ApiKeyAuth'];
-ApiKeyAuth.apiKey = 'YOUR API KEY';
-// Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
-//ApiKeyAuth.apiKeyPrefix = 'Token';
 
 let apiInstance = new WhoisFreaks.DatabasesThreatFeedApi();
 apiInstance.downloadThreatFeedPhishingSample().then((data) => {
@@ -193,7 +185,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[ApiKeyAuth](../README.md#ApiKeyAuth)
+No authorization required
 
 ### HTTP request headers
 
@@ -257,16 +249,12 @@ Name | Type | Description  | Notes
 
 Download a sample of the spam threat feed (CSV)
 
+Downloads a fixed sample of the spam threat feed. No API key and no date are needed.
+
 ### Example
 
 ```javascript
 import WhoisFreaks from 'whoisfreaks-js';
-let defaultClient = WhoisFreaks.ApiClient.instance;
-// Configure API key authorization: ApiKeyAuth
-let ApiKeyAuth = defaultClient.authentications['ApiKeyAuth'];
-ApiKeyAuth.apiKey = 'YOUR API KEY';
-// Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
-//ApiKeyAuth.apiKeyPrefix = 'Token';
 
 let apiInstance = new WhoisFreaks.DatabasesThreatFeedApi();
 apiInstance.downloadThreatFeedSpamSample().then((data) => {
@@ -287,7 +275,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[ApiKeyAuth](../README.md#ApiKeyAuth)
+No authorization required
 
 ### HTTP request headers
 

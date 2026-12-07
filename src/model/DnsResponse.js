@@ -17,7 +17,7 @@ import DnsRecord from './DnsRecord';
 /**
  * The DnsResponse model module.
  * @module model/DnsResponse
- * @version 0.27.0
+ * @version 0.28.0
  */
 class DnsResponse {
     /**

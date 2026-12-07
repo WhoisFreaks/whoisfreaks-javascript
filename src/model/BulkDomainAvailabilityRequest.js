@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The BulkDomainAvailabilityRequest model module.
  * @module model/BulkDomainAvailabilityRequest
- * @version 0.27.0
+ * @version 0.28.0
  */
 class BulkDomainAvailabilityRequest {
     /**

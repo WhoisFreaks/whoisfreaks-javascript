@@ -17,7 +17,7 @@ import WhoisRecordV3 from './WhoisRecordV3';
 /**
  * The ReverseWhoisV3Response model module.
  * @module model/ReverseWhoisV3Response
- * @version 0.27.0
+ * @version 0.28.0
  */
 class ReverseWhoisV3Response {
     /**

@@ -17,7 +17,7 @@ import DnsResponse from './DnsResponse';
 /**
  * The Subdomain model module.
  * @module model/Subdomain
- * @version 0.27.0
+ * @version 0.28.0
  */
 class Subdomain {
     /**

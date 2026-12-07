@@ -17,7 +17,7 @@ import SignupFraudDomainReputation from './SignupFraudDomainReputation';
 /**
  * The SignupFraudDomain model module.
  * @module model/SignupFraudDomain
- * @version 0.27.0
+ * @version 0.28.0
  */
 class SignupFraudDomain {
     /**

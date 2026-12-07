@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SignupFraudReason model module.
  * @module model/SignupFraudReason
- * @version 0.27.0
+ * @version 0.28.0
  */
 class SignupFraudReason {
     /**

@@ -21,7 +21,7 @@ import ErrorResponse from '../model/ErrorResponse';
 /**
 * DomainAvailability service.
 * @module api/DomainAvailabilityApi
-* @version 0.27.0
+* @version 0.28.0
 */
 export default class DomainAvailabilityApi {
 

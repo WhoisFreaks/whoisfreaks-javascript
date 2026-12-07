@@ -20,7 +20,7 @@ import ErrorResponse from '../model/ErrorResponse';
 /**
 * Account service.
 * @module api/AccountApi
-* @version 0.27.0
+* @version 0.28.0
 */
 export default class AccountApi {
 
@@ -131,7 +131,7 @@ export default class AccountApi {
 
     /**
      * Rotate API Key
-     * Rotate API Key. Returns the file/snapshot described by this operation.
+     * Replaces your API key with a new one. The old key keeps working for 7 more days, and the key cannot be rotated again until then.
      * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing data of type {@link String} and HTTP response
      */
     rotateApiKeyWithHttpInfo() {
@@ -159,7 +159,7 @@ export default class AccountApi {
 
     /**
      * Rotate API Key
-     * Rotate API Key. Returns the file/snapshot described by this operation.
+     * Replaces your API key with a new one. The old key keeps working for 7 more days, and the key cannot be rotated again until then.
      * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with data of type {@link String}
      */
     rotateApiKey() {

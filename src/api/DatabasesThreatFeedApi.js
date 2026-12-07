@@ -18,7 +18,7 @@ import ErrorResponse from '../model/ErrorResponse';
 /**
 * DatabasesThreatFeed service.
 * @module api/DatabasesThreatFeedApi
-* @version 0.27.0
+* @version 0.28.0
 */
 export default class DatabasesThreatFeedApi {
 
@@ -91,6 +91,7 @@ export default class DatabasesThreatFeedApi {
 
     /**
      * Download a sample of the malware threat feed (CSV)
+     * Downloads a fixed sample of the malware threat feed. No API key and no date are needed.
      * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing data of type {@link Blob} and HTTP response
      */
     downloadThreatFeedMalwareSampleWithHttpInfo(opts) {
@@ -106,7 +107,7 @@ export default class DatabasesThreatFeedApi {
       let formParams = {
       };
 
-      let authNames = ['ApiKeyAuth'];
+      let authNames = [];
       let contentTypes = [];
       let accepts = ['application/octet-stream', 'application/json'];
       let returnType = 'Blob';
@@ -128,6 +129,7 @@ export default class DatabasesThreatFeedApi {
 
     /**
      * Download a sample of the malware threat feed (CSV)
+     * Downloads a fixed sample of the malware threat feed. No API key and no date are needed.
      * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with data of type {@link Blob}
      */
     downloadThreatFeedMalwareSample(opts) {
@@ -194,6 +196,7 @@ export default class DatabasesThreatFeedApi {
 
     /**
      * Download a sample of the phishing threat feed (CSV)
+     * Downloads a fixed sample of the phishing threat feed. No API key and no date are needed.
      * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing data of type {@link Blob} and HTTP response
      */
     downloadThreatFeedPhishingSampleWithHttpInfo(opts) {
@@ -209,7 +212,7 @@ export default class DatabasesThreatFeedApi {
       let formParams = {
       };
 
-      let authNames = ['ApiKeyAuth'];
+      let authNames = [];
       let contentTypes = [];
       let accepts = ['application/octet-stream', 'application/json'];
       let returnType = 'Blob';
@@ -231,6 +234,7 @@ export default class DatabasesThreatFeedApi {
 
     /**
      * Download a sample of the phishing threat feed (CSV)
+     * Downloads a fixed sample of the phishing threat feed. No API key and no date are needed.
      * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with data of type {@link Blob}
      */
     downloadThreatFeedPhishingSample(opts) {
@@ -297,6 +301,7 @@ export default class DatabasesThreatFeedApi {
 
     /**
      * Download a sample of the spam threat feed (CSV)
+     * Downloads a fixed sample of the spam threat feed. No API key and no date are needed.
      * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing data of type {@link Blob} and HTTP response
      */
     downloadThreatFeedSpamSampleWithHttpInfo(opts) {
@@ -312,7 +317,7 @@ export default class DatabasesThreatFeedApi {
       let formParams = {
       };
 
-      let authNames = ['ApiKeyAuth'];
+      let authNames = [];
       let contentTypes = [];
       let accepts = ['application/octet-stream', 'application/json'];
       let returnType = 'Blob';
@@ -334,6 +339,7 @@ export default class DatabasesThreatFeedApi {
 
     /**
      * Download a sample of the spam threat feed (CSV)
+     * Downloads a fixed sample of the spam threat feed. No API key and no date are needed.
      * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with data of type {@link Blob}
      */
     downloadThreatFeedSpamSample(opts) {

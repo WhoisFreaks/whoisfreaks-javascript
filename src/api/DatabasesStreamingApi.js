@@ -18,7 +18,7 @@ import ErrorResponse from '../model/ErrorResponse';
 /**
 * DatabasesStreaming service.
 * @module api/DatabasesStreamingApi
-* @version 0.27.0
+* @version 0.28.0
 */
 export default class DatabasesStreamingApi {
 

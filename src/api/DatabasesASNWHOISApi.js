@@ -19,7 +19,7 @@ import SnapshotStatus from '../model/SnapshotStatus';
 /**
 * DatabasesASNWHOIS service.
 * @module api/DatabasesASNWHOISApi
-* @version 0.27.0
+* @version 0.28.0
 */
 export default class DatabasesASNWHOISApi {
 
@@ -96,7 +96,7 @@ export default class DatabasesASNWHOISApi {
 
     /**
      * ASN WHOIS Snapshot Status
-     * ASN WHOIS Snapshot Status. Returns the file/snapshot described by this operation.
+     * Latest ASN WHOIS snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
      * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing data of type {@link module:model/SnapshotStatus} and HTTP response
      */
     dbAsnWhoisStatusWithHttpInfo(opts) {
@@ -112,7 +112,7 @@ export default class DatabasesASNWHOISApi {
       let formParams = {
       };
 
-      let authNames = ['ApiKeyAuth'];
+      let authNames = [];
       let contentTypes = [];
       let accepts = ['application/json'];
       let returnType = SnapshotStatus;
@@ -134,7 +134,7 @@ export default class DatabasesASNWHOISApi {
 
     /**
      * ASN WHOIS Snapshot Status
-     * ASN WHOIS Snapshot Status. Returns the file/snapshot described by this operation.
+     * Latest ASN WHOIS snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
      * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with data of type {@link module:model/SnapshotStatus}
      */
     dbAsnWhoisStatus(opts) {

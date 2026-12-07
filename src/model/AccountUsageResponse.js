@@ -18,7 +18,7 @@ import ApiSubscription from './ApiSubscription';
 /**
  * The AccountUsageResponse model module.
  * @module model/AccountUsageResponse
- * @version 0.27.0
+ * @version 0.28.0
  */
 class AccountUsageResponse {
     /**

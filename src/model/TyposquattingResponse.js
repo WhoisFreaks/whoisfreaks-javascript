@@ -17,7 +17,7 @@ import TyposquattingDomain from './TyposquattingDomain';
 /**
  * The TyposquattingResponse model module.
  * @module model/TyposquattingResponse
- * @version 0.27.0
+ * @version 0.28.0
  */
 class TyposquattingResponse {
     /**

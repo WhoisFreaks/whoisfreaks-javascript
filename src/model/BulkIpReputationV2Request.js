@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The BulkIpReputationV2Request model module.
  * @module model/BulkIpReputationV2Request
- * @version 0.27.0
+ * @version 0.28.0
  */
 class BulkIpReputationV2Request {
     /**

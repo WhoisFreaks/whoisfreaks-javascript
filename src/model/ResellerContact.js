@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The ResellerContact model module.
  * @module model/ResellerContact
- * @version 0.27.0
+ * @version 0.28.0
  */
 class ResellerContact {
     /**

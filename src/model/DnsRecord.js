@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The DnsRecord model module.
  * @module model/DnsRecord
- * @version 0.27.0
+ * @version 0.28.0
  */
 class DnsRecord {
     /**

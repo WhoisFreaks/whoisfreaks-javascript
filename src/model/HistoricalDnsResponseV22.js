@@ -17,7 +17,7 @@ import DnsEntryV22 from './DnsEntryV22';
 /**
  * The HistoricalDnsResponseV22 model module.
  * @module model/HistoricalDnsResponseV22
- * @version 0.27.0
+ * @version 0.28.0
  */
 class HistoricalDnsResponseV22 {
     /**

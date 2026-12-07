@@ -19,7 +19,7 @@ import SnapshotStatus from '../model/SnapshotStatus';
 /**
 * DatabasesIPGeolocation service.
 * @module api/DatabasesIPGeolocationApi
-* @version 0.27.0
+* @version 0.28.0
 */
 export default class DatabasesIPGeolocationApi {
 
@@ -96,7 +96,7 @@ export default class DatabasesIPGeolocationApi {
 
     /**
      * IP to City Snapshot Status
-     * IP to City Snapshot Status. Returns the file/snapshot described by this operation.
+     * Latest IP to city snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
      * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing data of type {@link module:model/SnapshotStatus} and HTTP response
      */
     dbIpCityStatusWithHttpInfo(opts) {
@@ -112,7 +112,7 @@ export default class DatabasesIPGeolocationApi {
       let formParams = {
       };
 
-      let authNames = ['ApiKeyAuth'];
+      let authNames = [];
       let contentTypes = [];
       let accepts = ['application/json'];
       let returnType = SnapshotStatus;
@@ -134,7 +134,7 @@ export default class DatabasesIPGeolocationApi {
 
     /**
      * IP to City Snapshot Status
-     * IP to City Snapshot Status. Returns the file/snapshot described by this operation.
+     * Latest IP to city snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
      * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with data of type {@link module:model/SnapshotStatus}
      */
     dbIpCityStatus(opts) {
@@ -205,7 +205,7 @@ export default class DatabasesIPGeolocationApi {
 
     /**
      * IP to Country Snapshot Status
-     * IP to Country Snapshot Status. Returns the file/snapshot described by this operation.
+     * Latest IP to country snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
      * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing data of type {@link module:model/SnapshotStatus} and HTTP response
      */
     dbIpCountryStatusWithHttpInfo(opts) {
@@ -221,7 +221,7 @@ export default class DatabasesIPGeolocationApi {
       let formParams = {
       };
 
-      let authNames = ['ApiKeyAuth'];
+      let authNames = [];
       let contentTypes = [];
       let accepts = ['application/json'];
       let returnType = SnapshotStatus;
@@ -243,7 +243,7 @@ export default class DatabasesIPGeolocationApi {
 
     /**
      * IP to Country Snapshot Status
-     * IP to Country Snapshot Status. Returns the file/snapshot described by this operation.
+     * Latest IP to country snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
      * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with data of type {@link module:model/SnapshotStatus}
      */
     dbIpCountryStatus(opts) {
