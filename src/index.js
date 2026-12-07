@@ -26,6 +26,8 @@ import BulkGeolocationRequest from './model/BulkGeolocationRequest';
 import BulkWhoisItem from './model/BulkWhoisItem';
 import BulkWhoisRequest from './model/BulkWhoisRequest';
 import BulkWhoisResponse from './model/BulkWhoisResponse';
+import ContactDetail from './model/ContactDetail';
+import ContactDetailsResponse from './model/ContactDetailsResponse';
 import CountryMetadata from './model/CountryMetadata';
 import Currency from './model/Currency';
 import DatabaseFileStatus from './model/DatabaseFileStatus';
@@ -71,6 +73,14 @@ import ReverseDnsResponse from './model/ReverseDnsResponse';
 import ReverseWhoisResponse from './model/ReverseWhoisResponse';
 import RiskCategory from './model/RiskCategory';
 import Route from './model/Route';
+import SignupFraudDomain from './model/SignupFraudDomain';
+import SignupFraudDomainReputation from './model/SignupFraudDomainReputation';
+import SignupFraudDomainReputationPivotMatchesInner from './model/SignupFraudDomainReputationPivotMatchesInner';
+import SignupFraudEmail from './model/SignupFraudEmail';
+import SignupFraudIp from './model/SignupFraudIp';
+import SignupFraudReason from './model/SignupFraudReason';
+import SignupFraudRequest from './model/SignupFraudRequest';
+import SignupFraudResponse from './model/SignupFraudResponse';
 import SnapshotStatus from './model/SnapshotStatus';
 import SslAlternateNames from './model/SslAlternateNames';
 import SslAuthorityInfo from './model/SslAuthorityInfo';
@@ -96,6 +106,7 @@ import WhoisResponse from './model/WhoisResponse';
 import WhoisRole from './model/WhoisRole';
 import ASNWHOISApi from './api/ASNWHOISApi';
 import AccountApi from './api/AccountApi';
+import ContactDetailsApi from './api/ContactDetailsApi';
 import DNSApi from './api/DNSApi';
 import DatabasesASNWHOISApi from './api/DatabasesASNWHOISApi';
 import DatabasesDNSApi from './api/DatabasesDNSApi';
@@ -113,6 +124,7 @@ import GeolocationApi from './api/GeolocationApi';
 import IPReputationApi from './api/IPReputationApi';
 import IPWHOISApi from './api/IPWHOISApi';
 import SSLApi from './api/SSLApi';
+import SignupFraudDetectionApi from './api/SignupFraudDetectionApi';
 import SubdomainsApi from './api/SubdomainsApi';
 import TyposquattingApi from './api/TyposquattingApi';
 import WHOISApi from './api/WHOISApi';
@@ -147,7 +159,7 @@ import WHOISApi from './api/WHOISApi';
 * </pre>
 * </p>
 * @module index
-* @version 0.24.0
+* @version 0.25.0
 */
 export {
     /**
@@ -233,6 +245,18 @@ export {
      * @property {module:model/BulkWhoisResponse}
      */
     BulkWhoisResponse,
+
+    /**
+     * The ContactDetail model constructor.
+     * @property {module:model/ContactDetail}
+     */
+    ContactDetail,
+
+    /**
+     * The ContactDetailsResponse model constructor.
+     * @property {module:model/ContactDetailsResponse}
+     */
+    ContactDetailsResponse,
 
     /**
      * The CountryMetadata model constructor.
@@ -505,6 +529,54 @@ export {
     Route,
 
     /**
+     * The SignupFraudDomain model constructor.
+     * @property {module:model/SignupFraudDomain}
+     */
+    SignupFraudDomain,
+
+    /**
+     * The SignupFraudDomainReputation model constructor.
+     * @property {module:model/SignupFraudDomainReputation}
+     */
+    SignupFraudDomainReputation,
+
+    /**
+     * The SignupFraudDomainReputationPivotMatchesInner model constructor.
+     * @property {module:model/SignupFraudDomainReputationPivotMatchesInner}
+     */
+    SignupFraudDomainReputationPivotMatchesInner,
+
+    /**
+     * The SignupFraudEmail model constructor.
+     * @property {module:model/SignupFraudEmail}
+     */
+    SignupFraudEmail,
+
+    /**
+     * The SignupFraudIp model constructor.
+     * @property {module:model/SignupFraudIp}
+     */
+    SignupFraudIp,
+
+    /**
+     * The SignupFraudReason model constructor.
+     * @property {module:model/SignupFraudReason}
+     */
+    SignupFraudReason,
+
+    /**
+     * The SignupFraudRequest model constructor.
+     * @property {module:model/SignupFraudRequest}
+     */
+    SignupFraudRequest,
+
+    /**
+     * The SignupFraudResponse model constructor.
+     * @property {module:model/SignupFraudResponse}
+     */
+    SignupFraudResponse,
+
+    /**
      * The SnapshotStatus model constructor.
      * @property {module:model/SnapshotStatus}
      */
@@ -655,6 +727,12 @@ export {
     AccountApi,
 
     /**
+    * The ContactDetailsApi service constructor.
+    * @property {module:api/ContactDetailsApi}
+    */
+    ContactDetailsApi,
+
+    /**
     * The DNSApi service constructor.
     * @property {module:api/DNSApi}
     */
@@ -755,6 +833,12 @@ export {
     * @property {module:api/SSLApi}
     */
     SSLApi,
+
+    /**
+    * The SignupFraudDetectionApi service constructor.
+    * @property {module:api/SignupFraudDetectionApi}
+    */
+    SignupFraudDetectionApi,
 
     /**
     * The SubdomainsApi service constructor.

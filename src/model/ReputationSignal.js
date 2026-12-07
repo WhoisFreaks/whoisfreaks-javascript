@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The ReputationSignal model module.
  * @module model/ReputationSignal
- * @version 0.24.0
+ * @version 0.25.0
  */
 class ReputationSignal {
     /**

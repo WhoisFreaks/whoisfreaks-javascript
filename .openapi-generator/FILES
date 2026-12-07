@@ -18,6 +18,9 @@ docs/BulkGeolocationRequest.md
 docs/BulkWhoisItem.md
 docs/BulkWhoisRequest.md
 docs/BulkWhoisResponse.md
+docs/ContactDetail.md
+docs/ContactDetailsApi.md
+docs/ContactDetailsResponse.md
 docs/CountryMetadata.md
 docs/Currency.md
 docs/DNSApi.md
@@ -80,6 +83,15 @@ docs/ReverseWhoisResponse.md
 docs/RiskCategory.md
 docs/Route.md
 docs/SSLApi.md
+docs/SignupFraudDetectionApi.md
+docs/SignupFraudDomain.md
+docs/SignupFraudDomainReputation.md
+docs/SignupFraudDomainReputationPivotMatchesInner.md
+docs/SignupFraudEmail.md
+docs/SignupFraudIp.md
+docs/SignupFraudReason.md
+docs/SignupFraudRequest.md
+docs/SignupFraudResponse.md
 docs/SnapshotStatus.md
 docs/SslAlternateNames.md
 docs/SslAuthorityInfo.md
@@ -112,6 +124,7 @@ package.json
 src/ApiClient.js
 src/api/ASNWHOISApi.js
 src/api/AccountApi.js
+src/api/ContactDetailsApi.js
 src/api/DNSApi.js
 src/api/DatabasesASNWHOISApi.js
 src/api/DatabasesDNSApi.js
@@ -129,6 +142,7 @@ src/api/GeolocationApi.js
 src/api/IPReputationApi.js
 src/api/IPWHOISApi.js
 src/api/SSLApi.js
+src/api/SignupFraudDetectionApi.js
 src/api/SubdomainsApi.js
 src/api/TyposquattingApi.js
 src/api/WHOISApi.js
@@ -146,6 +160,8 @@ src/model/BulkGeolocationRequest.js
 src/model/BulkWhoisItem.js
 src/model/BulkWhoisRequest.js
 src/model/BulkWhoisResponse.js
+src/model/ContactDetail.js
+src/model/ContactDetailsResponse.js
 src/model/CountryMetadata.js
 src/model/Currency.js
 src/model/DatabaseFileStatus.js
@@ -191,6 +207,14 @@ src/model/ReverseDnsResponse.js
 src/model/ReverseWhoisResponse.js
 src/model/RiskCategory.js
 src/model/Route.js
+src/model/SignupFraudDomain.js
+src/model/SignupFraudDomainReputation.js
+src/model/SignupFraudDomainReputationPivotMatchesInner.js
+src/model/SignupFraudEmail.js
+src/model/SignupFraudIp.js
+src/model/SignupFraudReason.js
+src/model/SignupFraudRequest.js
+src/model/SignupFraudResponse.js
 src/model/SnapshotStatus.js
 src/model/SslAlternateNames.js
 src/model/SslAuthorityInfo.js
@@ -216,6 +240,7 @@ src/model/WhoisResponse.js
 src/model/WhoisRole.js
 test/api/ASNWHOISApi.spec.js
 test/api/AccountApi.spec.js
+test/api/ContactDetailsApi.spec.js
 test/api/DNSApi.spec.js
 test/api/DatabasesASNWHOISApi.spec.js
 test/api/DatabasesDNSApi.spec.js
@@ -233,6 +258,7 @@ test/api/GeolocationApi.spec.js
 test/api/IPReputationApi.spec.js
 test/api/IPWHOISApi.spec.js
 test/api/SSLApi.spec.js
+test/api/SignupFraudDetectionApi.spec.js
 test/api/SubdomainsApi.spec.js
 test/api/TyposquattingApi.spec.js
 test/api/WHOISApi.spec.js
@@ -249,6 +275,8 @@ test/model/BulkGeolocationRequest.spec.js
 test/model/BulkWhoisItem.spec.js
 test/model/BulkWhoisRequest.spec.js
 test/model/BulkWhoisResponse.spec.js
+test/model/ContactDetail.spec.js
+test/model/ContactDetailsResponse.spec.js
 test/model/CountryMetadata.spec.js
 test/model/Currency.spec.js
 test/model/DatabaseFileStatus.spec.js
@@ -294,6 +322,14 @@ test/model/ReverseDnsResponse.spec.js
 test/model/ReverseWhoisResponse.spec.js
 test/model/RiskCategory.spec.js
 test/model/Route.spec.js
+test/model/SignupFraudDomain.spec.js
+test/model/SignupFraudDomainReputation.spec.js
+test/model/SignupFraudDomainReputationPivotMatchesInner.spec.js
+test/model/SignupFraudEmail.spec.js
+test/model/SignupFraudIp.spec.js
+test/model/SignupFraudReason.spec.js
+test/model/SignupFraudRequest.spec.js
+test/model/SignupFraudResponse.spec.js
 test/model/SnapshotStatus.spec.js
 test/model/SslAlternateNames.spec.js
 test/model/SslAuthorityInfo.spec.js
