@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The DomainAvailabilityItem model module.
  * @module model/DomainAvailabilityItem
- * @version 0.25.0
+ * @version 0.25.1
  */
 class DomainAvailabilityItem {
     /**

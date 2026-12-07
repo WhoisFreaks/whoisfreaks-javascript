@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The DomainReputationInput model module.
  * @module model/DomainReputationInput
- * @version 0.25.0
+ * @version 0.25.1
  */
 class DomainReputationInput {
     /**

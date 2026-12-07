@@ -20,7 +20,7 @@ import ThreatFeedStatus from './ThreatFeedStatus';
 /**
  * The DatabaseFileStatus model module.
  * @module model/DatabaseFileStatus
- * @version 0.25.0
+ * @version 0.25.1
  */
 class DatabaseFileStatus {
     /**

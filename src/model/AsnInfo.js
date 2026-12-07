@@ -17,7 +17,7 @@ import AsnPeer from './AsnPeer';
 /**
  * The AsnInfo model module.
  * @module model/AsnInfo
- * @version 0.25.0
+ * @version 0.25.1
  */
 class AsnInfo {
     /**

@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The ErrorResponse model module.
  * @module model/ErrorResponse
- * @version 0.25.0
+ * @version 0.25.1
  */
 class ErrorResponse {
     /**

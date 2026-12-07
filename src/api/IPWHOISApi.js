@@ -19,7 +19,7 @@ import IpWhoisResponse from '../model/IpWhoisResponse';
 /**
 * IPWHOIS service.
 * @module api/IPWHOISApi
-* @version 0.25.0
+* @version 0.25.1
 */
 export default class IPWHOISApi {
 

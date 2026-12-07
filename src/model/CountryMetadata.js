@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The CountryMetadata model module.
  * @module model/CountryMetadata
- * @version 0.25.0
+ * @version 0.25.1
  */
 class CountryMetadata {
     /**

@@ -17,7 +17,7 @@ import RelatedIoc from './RelatedIoc';
 /**
  * The ReputationIntelligence model module.
  * @module model/ReputationIntelligence
- * @version 0.25.0
+ * @version 0.25.1
  */
 class ReputationIntelligence {
     /**

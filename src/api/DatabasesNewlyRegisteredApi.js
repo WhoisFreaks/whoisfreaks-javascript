@@ -18,7 +18,7 @@ import ErrorResponse from '../model/ErrorResponse';
 /**
 * DatabasesNewlyRegistered service.
 * @module api/DatabasesNewlyRegisteredApi
-* @version 0.25.0
+* @version 0.25.1
 */
 export default class DatabasesNewlyRegisteredApi {
 

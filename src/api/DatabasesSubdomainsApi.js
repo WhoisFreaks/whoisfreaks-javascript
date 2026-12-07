@@ -18,7 +18,7 @@ import ErrorResponse from '../model/ErrorResponse';
 /**
 * DatabasesSubdomains service.
 * @module api/DatabasesSubdomainsApi
-* @version 0.25.0
+* @version 0.25.1
 */
 export default class DatabasesSubdomainsApi {
 

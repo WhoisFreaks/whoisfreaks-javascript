@@ -19,7 +19,7 @@ import SnapshotStatus from '../model/SnapshotStatus';
 /**
 * DatabasesIPWHOIS service.
 * @module api/DatabasesIPWHOISApi
-* @version 0.25.0
+* @version 0.25.1
 */
 export default class DatabasesIPWHOISApi {
 

@@ -19,7 +19,7 @@ import ErrorResponse from '../model/ErrorResponse';
 /**
 * ContactDetails service.
 * @module api/ContactDetailsApi
-* @version 0.25.0
+* @version 0.25.1
 */
 export default class ContactDetailsApi {
 

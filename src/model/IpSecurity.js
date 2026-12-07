@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The IpSecurity model module.
  * @module model/IpSecurity
- * @version 0.25.0
+ * @version 0.25.1
  */
 class IpSecurity {
     /**
