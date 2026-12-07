@@ -19,7 +19,7 @@ import SslCertificatePolicy from './SslCertificatePolicy';
 /**
  * The SslExtensionsInfo model module.
  * @module model/SslExtensionsInfo
- * @version 0.26.0
+ * @version 0.27.0
  */
 class SslExtensionsInfo {
     /**

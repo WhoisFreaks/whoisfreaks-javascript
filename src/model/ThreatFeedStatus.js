@@ -17,7 +17,7 @@ import DateRangeStatus from './DateRangeStatus';
 /**
  * The ThreatFeedStatus model module.
  * @module model/ThreatFeedStatus
- * @version 0.26.0
+ * @version 0.27.0
  */
 class ThreatFeedStatus {
     /**

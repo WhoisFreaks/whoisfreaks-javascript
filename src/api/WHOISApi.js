@@ -16,14 +16,16 @@ import ApiClient from "../ApiClient";
 import BulkWhoisRequest from '../model/BulkWhoisRequest';
 import BulkWhoisResponse from '../model/BulkWhoisResponse';
 import ErrorResponse from '../model/ErrorResponse';
+import ReverseWhoisCountResponse from '../model/ReverseWhoisCountResponse';
 import ReverseWhoisResponse from '../model/ReverseWhoisResponse';
+import ReverseWhoisV3Response from '../model/ReverseWhoisV3Response';
 import WhoisHistoricalResponse from '../model/WhoisHistoricalResponse';
 import WhoisResponse from '../model/WhoisResponse';
 
 /**
 * WHOIS service.
 * @module api/WHOISApi
-* @version 0.26.0
+* @version 0.27.0
 */
 export default class WHOISApi {
 
@@ -263,6 +265,134 @@ export default class WHOISApi {
      */
     whoisReverse(opts) {
       return this.whoisReverseWithHttpInfo(opts)
+        .then(function(response_and_data) {
+          return response_and_data.data;
+        });
+    }
+
+
+    /**
+     * Count reverse WHOIS matches
+     * Count the domains a reverse WHOIS search by keyword, email, owner or company would return, without fetching them. Pass exactly one of keyword, email, owner or company. Above 500,000 matches the count is an estimate. 5 credits per call.
+     * @param {Object} opts Optional parameters
+     * @param {String} [keyword] Domain keyword to search for. Matches every domain that contains it unless exact is true.
+     * @param {String} [email] Email address in the WHOIS record, matched exactly or with * as a wildcard.
+     * @param {String} [owner] Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true.
+     * @param {String} [company] Company name in the WHOIS record. Matched as a phrase unless exact is true.
+     * @param {module:model/String} [mode = 'default')] Count with the same matching as the default or mini reverse WHOIS mode. In mini mode an email search looks in the registrant contact only.
+     * @param {Boolean} [exact = false)] Set true to match keyword, owner or company exactly. Defaults to false.
+     * @param {String} [includes = 'registrant')] Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. Not available with mode=mini.
+     * @param {module:model/String} [format = 'json')] 
+     * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing data of type {@link module:model/ReverseWhoisCountResponse} and HTTP response
+     */
+    whoisReverseCountWithHttpInfo(opts) {
+      opts = opts || {};
+      let postBody = null;
+
+      let pathParams = {
+      };
+      let queryParams = {
+        'keyword': opts['keyword'],
+        'email': opts['email'],
+        'owner': opts['owner'],
+        'company': opts['company'],
+        'mode': opts['mode'],
+        'exact': opts['exact'],
+        'includes': opts['includes'],
+        'format': opts['format']
+      };
+      let headerParams = {
+      };
+      let formParams = {
+      };
+
+      let authNames = ['ApiKeyAuth'];
+      let contentTypes = [];
+      let accepts = ['application/json'];
+      let returnType = ReverseWhoisCountResponse;
+      return this.apiClient.callApi(
+        '/v2.0/whois/reverse/count', 'GET',
+        pathParams, queryParams, headerParams, formParams, postBody,
+        authNames, contentTypes, accepts, returnType, null
+      );
+    }
+
+    /**
+     * Count reverse WHOIS matches
+     * Count the domains a reverse WHOIS search by keyword, email, owner or company would return, without fetching them. Pass exactly one of keyword, email, owner or company. Above 500,000 matches the count is an estimate. 5 credits per call.
+     * @param {Object} opts Optional parameters
+     * @param {String} opts.keyword Domain keyword to search for. Matches every domain that contains it unless exact is true.
+     * @param {String} opts.email Email address in the WHOIS record, matched exactly or with * as a wildcard.
+     * @param {String} opts.owner Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true.
+     * @param {String} opts.company Company name in the WHOIS record. Matched as a phrase unless exact is true.
+     * @param {module:model/String} opts.mode Count with the same matching as the default or mini reverse WHOIS mode. In mini mode an email search looks in the registrant contact only. (default to 'default')
+     * @param {Boolean} opts.exact Set true to match keyword, owner or company exactly. Defaults to false. (default to false)
+     * @param {String} opts.includes Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. Not available with mode=mini. (default to 'registrant')
+     * @param {module:model/String} opts.format  (default to 'json')
+     * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with data of type {@link module:model/ReverseWhoisCountResponse}
+     */
+    whoisReverseCount(opts) {
+      return this.whoisReverseCountWithHttpInfo(opts)
+        .then(function(response_and_data) {
+          return response_and_data.data;
+        });
+    }
+
+
+    /**
+     * Reverse WHOIS lookup by email (v3.0)
+     * Find every domain whose WHOIS contacts carry an email address, from the search index. Results come 50 domains per page; pass nextPageToken from one response as pageToken to get the next page. totalRecords is approximate. 5 credits per page.
+     * @param {String} email Email address to search for, matched exactly or with * as a wildcard.
+     * @param {Object} opts Optional parameters
+     * @param {String} [includes = 'registrant')] Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant.
+     * @param {String} [pageToken] nextPageToken from the previous response. Leave out for the first page.
+     * @param {module:model/String} [format = 'json')] 
+     * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing data of type {@link module:model/ReverseWhoisV3Response} and HTTP response
+     */
+    whoisReverseV3WithHttpInfo(email, opts) {
+      opts = opts || {};
+      let postBody = null;
+      // verify the required parameter 'email' is set
+      if (email === undefined || email === null) {
+        throw new Error("Missing the required parameter 'email' when calling whoisReverseV3");
+      }
+
+      let pathParams = {
+      };
+      let queryParams = {
+        'email': email,
+        'includes': opts['includes'],
+        'pageToken': opts['pageToken'],
+        'format': opts['format']
+      };
+      let headerParams = {
+      };
+      let formParams = {
+      };
+
+      let authNames = ['ApiKeyAuth'];
+      let contentTypes = [];
+      let accepts = ['application/json'];
+      let returnType = ReverseWhoisV3Response;
+      return this.apiClient.callApi(
+        '/v3.0/whois/reverse', 'GET',
+        pathParams, queryParams, headerParams, formParams, postBody,
+        authNames, contentTypes, accepts, returnType, null
+      );
+    }
+
+    /**
+     * Reverse WHOIS lookup by email (v3.0)
+     * Find every domain whose WHOIS contacts carry an email address, from the search index. Results come 50 domains per page; pass nextPageToken from one response as pageToken to get the next page. totalRecords is approximate. 5 credits per page.
+     * @param {String} email Email address to search for, matched exactly or with * as a wildcard.
+     * @param {Object} opts Optional parameters
+     * @param {String} opts.includes Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. (default to 'registrant')
+     * @param {String} opts.pageToken nextPageToken from the previous response. Leave out for the first page.
+     * @param {module:model/String} opts.format  (default to 'json')
+     * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with data of type {@link module:model/ReverseWhoisV3Response}
+     */
+    whoisReverseV3(email, opts) {
+      return this.whoisReverseV3WithHttpInfo(email, opts)
         .then(function(response_and_data) {
           return response_and_data.data;
         });

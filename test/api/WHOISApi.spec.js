@@ -88,6 +88,26 @@
         done();
       });
     });
+    describe('whoisReverseCount', function() {
+      it('should call whoisReverseCount successfully', function(done) {
+        //uncomment below and update the code to test whoisReverseCount
+        //instance.whoisReverseCount(function(error) {
+        //  if (error) throw error;
+        //expect().to.be();
+        //});
+        done();
+      });
+    });
+    describe('whoisReverseV3', function() {
+      it('should call whoisReverseV3 successfully', function(done) {
+        //uncomment below and update the code to test whoisReverseV3
+        //instance.whoisReverseV3(function(error) {
+        //  if (error) throw error;
+        //expect().to.be();
+        //});
+        done();
+      });
+    });
   });
 
 }));

@@ -58,6 +58,16 @@
         done();
       });
     });
+    describe('sslLookupV2', function() {
+      it('should call sslLookupV2 successfully', function(done) {
+        //uncomment below and update the code to test sslLookupV2
+        //instance.sslLookupV2(function(error) {
+        //  if (error) throw error;
+        //expect().to.be();
+        //});
+        done();
+      });
+    });
   });
 
 }));

@@ -17,7 +17,7 @@ import DnsRecord from './DnsRecord';
 /**
  * The DnsEntryV22 model module.
  * @module model/DnsEntryV22
- * @version 0.26.0
+ * @version 0.27.0
  */
 class DnsEntryV22 {
     /**

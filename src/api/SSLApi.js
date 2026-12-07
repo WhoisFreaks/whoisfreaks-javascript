@@ -15,11 +15,12 @@
 import ApiClient from "../ApiClient";
 import ErrorResponse from '../model/ErrorResponse';
 import SslResponse from '../model/SslResponse';
+import SslResponseV2 from '../model/SslResponseV2';
 
 /**
 * SSL service.
 * @module api/SSLApi
-* @version 0.26.0
+* @version 0.27.0
 */
 export default class SSLApi {
 
@@ -90,6 +91,66 @@ export default class SSLApi {
      */
     sslLookup(domainName, opts) {
       return this.sslLookupWithHttpInfo(domainName, opts)
+        .then(function(response_and_data) {
+          return response_and_data.data;
+        });
+    }
+
+
+    /**
+     * SSL certificate lookup (v2.0)
+     * Real-time SSL certificates for a domain, fetched both with SNI and without SNI from the domain's IP address. 1 credit per certificate returned, or 0.5 per certificate with chain=true.
+     * @param {String} domainName Domain to fetch the certificates for
+     * @param {Object} opts Optional parameters
+     * @param {Boolean} [chain = false)] Set true to include the full certificate chain, up to the root.
+     * @param {Boolean} [sslRaw = false)] Set true to include the raw PEM text of the certificates.
+     * @param {module:model/String} [format = 'json')] 
+     * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing data of type {@link module:model/SslResponseV2} and HTTP response
+     */
+    sslLookupV2WithHttpInfo(domainName, opts) {
+      opts = opts || {};
+      let postBody = null;
+      // verify the required parameter 'domainName' is set
+      if (domainName === undefined || domainName === null) {
+        throw new Error("Missing the required parameter 'domainName' when calling sslLookupV2");
+      }
+
+      let pathParams = {
+      };
+      let queryParams = {
+        'domainName': domainName,
+        'chain': opts['chain'],
+        'sslRaw': opts['sslRaw'],
+        'format': opts['format']
+      };
+      let headerParams = {
+      };
+      let formParams = {
+      };
+
+      let authNames = ['ApiKeyAuth'];
+      let contentTypes = [];
+      let accepts = ['application/json'];
+      let returnType = SslResponseV2;
+      return this.apiClient.callApi(
+        '/v2.0/ssl/live', 'GET',
+        pathParams, queryParams, headerParams, formParams, postBody,
+        authNames, contentTypes, accepts, returnType, null
+      );
+    }
+
+    /**
+     * SSL certificate lookup (v2.0)
+     * Real-time SSL certificates for a domain, fetched both with SNI and without SNI from the domain's IP address. 1 credit per certificate returned, or 0.5 per certificate with chain=true.
+     * @param {String} domainName Domain to fetch the certificates for
+     * @param {Object} opts Optional parameters
+     * @param {Boolean} opts.chain Set true to include the full certificate chain, up to the root. (default to false)
+     * @param {Boolean} opts.sslRaw Set true to include the raw PEM text of the certificates. (default to false)
+     * @param {module:model/String} opts.format  (default to 'json')
+     * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with data of type {@link module:model/SslResponseV2}
+     */
+    sslLookupV2(domainName, opts) {
+      return this.sslLookupV2WithHttpInfo(domainName, opts)
         .then(function(response_and_data) {
           return response_and_data.data;
         });

@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The BulkWhoisRequest model module.
  * @module model/BulkWhoisRequest
- * @version 0.26.0
+ * @version 0.27.0
  */
 class BulkWhoisRequest {
     /**

@@ -16,7 +16,7 @@ import superagent from "superagent";
 
 /**
 * @module ApiClient
-* @version 0.26.0
+* @version 0.27.0
 */
 
 /**
@@ -54,7 +54,7 @@ class ApiClient {
          * @default {}
          */
         this.defaultHeaders = {
-            'User-Agent': 'OpenAPI-Generator/0.26.0/Javascript'
+            'User-Agent': 'OpenAPI-Generator/0.27.0/Javascript'
         };
 
         /**

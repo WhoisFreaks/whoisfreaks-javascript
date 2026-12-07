@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The DnsBulkRequest model module.
  * @module model/DnsBulkRequest
- * @version 0.26.0
+ * @version 0.27.0
  */
 class DnsBulkRequest {
     /**

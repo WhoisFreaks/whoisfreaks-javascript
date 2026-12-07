@@ -29,6 +29,7 @@ import BulkWhoisRequest from './model/BulkWhoisRequest';
 import BulkWhoisResponse from './model/BulkWhoisResponse';
 import ContactDetail from './model/ContactDetail';
 import ContactDetailsResponse from './model/ContactDetailsResponse';
+import ContactV3 from './model/ContactV3';
 import CountryMetadata from './model/CountryMetadata';
 import Currency from './model/Currency';
 import DatabaseFileStatus from './model/DatabaseFileStatus';
@@ -45,6 +46,7 @@ import DomainAvailabilityResponse from './model/DomainAvailabilityResponse';
 import DomainReputationInput from './model/DomainReputationInput';
 import DomainReputationResponse from './model/DomainReputationResponse';
 import EligibilityInfo from './model/EligibilityInfo';
+import EligibilityInfoV3 from './model/EligibilityInfoV3';
 import ErrorResponse from './model/ErrorResponse';
 import EvidenceSummary from './model/EvidenceSummary';
 import GeoAsn from './model/GeoAsn';
@@ -65,6 +67,7 @@ import NewlyStatus from './model/NewlyStatus';
 import PersonalInformation from './model/PersonalInformation';
 import PivotMatch from './model/PivotMatch';
 import RegistrarInformation from './model/RegistrarInformation';
+import RegistrarInformationV3 from './model/RegistrarInformationV3';
 import RegistryData from './model/RegistryData';
 import RelatedIoc from './model/RelatedIoc';
 import ReputationIndicators from './model/ReputationIndicators';
@@ -72,10 +75,13 @@ import ReputationIntelligence from './model/ReputationIntelligence';
 import ReputationSignal from './model/ReputationSignal';
 import ReputationSignals from './model/ReputationSignals';
 import ResellerContact from './model/ResellerContact';
+import ResellerContactV3 from './model/ResellerContactV3';
 import ReverseDnsResponse from './model/ReverseDnsResponse';
 import ReverseDnsResponseV22 from './model/ReverseDnsResponseV22';
 import ReverseDnsResponseV23 from './model/ReverseDnsResponseV23';
+import ReverseWhoisCountResponse from './model/ReverseWhoisCountResponse';
 import ReverseWhoisResponse from './model/ReverseWhoisResponse';
+import ReverseWhoisV3Response from './model/ReverseWhoisV3Response';
 import RiskCategory from './model/RiskCategory';
 import Route from './model/Route';
 import SignupFraudDomain from './model/SignupFraudDomain';
@@ -94,6 +100,7 @@ import SslCertificatePolicy from './model/SslCertificatePolicy';
 import SslExtensionsInfo from './model/SslExtensionsInfo';
 import SslPublicKeyInfo from './model/SslPublicKeyInfo';
 import SslResponse from './model/SslResponse';
+import SslResponseV2 from './model/SslResponseV2';
 import SslUnitInfo from './model/SslUnitInfo';
 import Subdomain from './model/Subdomain';
 import SubdomainsResponse from './model/SubdomainsResponse';
@@ -109,6 +116,7 @@ import WhoisHistoricalItem from './model/WhoisHistoricalItem';
 import WhoisHistoricalResponse from './model/WhoisHistoricalResponse';
 import WhoisOrganization from './model/WhoisOrganization';
 import WhoisPerson from './model/WhoisPerson';
+import WhoisRecordV3 from './model/WhoisRecordV3';
 import WhoisResponse from './model/WhoisResponse';
 import WhoisRole from './model/WhoisRole';
 import ASNWHOISApi from './api/ASNWHOISApi';
@@ -167,7 +175,7 @@ import WHOISApi from './api/WHOISApi';
 * </pre>
 * </p>
 * @module index
-* @version 0.26.0
+* @version 0.27.0
 */
 export {
     /**
@@ -273,6 +281,12 @@ export {
     ContactDetailsResponse,
 
     /**
+     * The ContactV3 model constructor.
+     * @property {module:model/ContactV3}
+     */
+    ContactV3,
+
+    /**
      * The CountryMetadata model constructor.
      * @property {module:model/CountryMetadata}
      */
@@ -367,6 +381,12 @@ export {
      * @property {module:model/EligibilityInfo}
      */
     EligibilityInfo,
+
+    /**
+     * The EligibilityInfoV3 model constructor.
+     * @property {module:model/EligibilityInfoV3}
+     */
+    EligibilityInfoV3,
 
     /**
      * The ErrorResponse model constructor.
@@ -489,6 +509,12 @@ export {
     RegistrarInformation,
 
     /**
+     * The RegistrarInformationV3 model constructor.
+     * @property {module:model/RegistrarInformationV3}
+     */
+    RegistrarInformationV3,
+
+    /**
      * The RegistryData model constructor.
      * @property {module:model/RegistryData}
      */
@@ -531,6 +557,12 @@ export {
     ResellerContact,
 
     /**
+     * The ResellerContactV3 model constructor.
+     * @property {module:model/ResellerContactV3}
+     */
+    ResellerContactV3,
+
+    /**
      * The ReverseDnsResponse model constructor.
      * @property {module:model/ReverseDnsResponse}
      */
@@ -549,10 +581,22 @@ export {
     ReverseDnsResponseV23,
 
     /**
+     * The ReverseWhoisCountResponse model constructor.
+     * @property {module:model/ReverseWhoisCountResponse}
+     */
+    ReverseWhoisCountResponse,
+
+    /**
      * The ReverseWhoisResponse model constructor.
      * @property {module:model/ReverseWhoisResponse}
      */
     ReverseWhoisResponse,
+
+    /**
+     * The ReverseWhoisV3Response model constructor.
+     * @property {module:model/ReverseWhoisV3Response}
+     */
+    ReverseWhoisV3Response,
 
     /**
      * The RiskCategory model constructor.
@@ -663,6 +707,12 @@ export {
     SslResponse,
 
     /**
+     * The SslResponseV2 model constructor.
+     * @property {module:model/SslResponseV2}
+     */
+    SslResponseV2,
+
+    /**
      * The SslUnitInfo model constructor.
      * @property {module:model/SslUnitInfo}
      */
@@ -751,6 +801,12 @@ export {
      * @property {module:model/WhoisPerson}
      */
     WhoisPerson,
+
+    /**
+     * The WhoisRecordV3 model constructor.
+     * @property {module:model/WhoisRecordV3}
+     */
+    WhoisRecordV3,
 
     /**
      * The WhoisResponse model constructor.

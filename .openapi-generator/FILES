@@ -22,6 +22,7 @@ docs/BulkWhoisResponse.md
 docs/ContactDetail.md
 docs/ContactDetailsApi.md
 docs/ContactDetailsResponse.md
+docs/ContactV3.md
 docs/CountryMetadata.md
 docs/Currency.md
 docs/DNSApi.md
@@ -52,6 +53,7 @@ docs/DomainReputationApi.md
 docs/DomainReputationInput.md
 docs/DomainReputationResponse.md
 docs/EligibilityInfo.md
+docs/EligibilityInfoV3.md
 docs/ErrorResponse.md
 docs/EvidenceSummary.md
 docs/GeoAsn.md
@@ -75,6 +77,7 @@ docs/NewlyStatus.md
 docs/PersonalInformation.md
 docs/PivotMatch.md
 docs/RegistrarInformation.md
+docs/RegistrarInformationV3.md
 docs/RegistryData.md
 docs/RelatedIoc.md
 docs/ReputationIndicators.md
@@ -82,10 +85,13 @@ docs/ReputationIntelligence.md
 docs/ReputationSignal.md
 docs/ReputationSignals.md
 docs/ResellerContact.md
+docs/ResellerContactV3.md
 docs/ReverseDnsResponse.md
 docs/ReverseDnsResponseV22.md
 docs/ReverseDnsResponseV23.md
+docs/ReverseWhoisCountResponse.md
 docs/ReverseWhoisResponse.md
+docs/ReverseWhoisV3Response.md
 docs/RiskCategory.md
 docs/Route.md
 docs/SSLApi.md
@@ -106,6 +112,7 @@ docs/SslCertificatePolicy.md
 docs/SslExtensionsInfo.md
 docs/SslPublicKeyInfo.md
 docs/SslResponse.md
+docs/SslResponseV2.md
 docs/SslUnitInfo.md
 docs/Subdomain.md
 docs/SubdomainsApi.md
@@ -124,6 +131,7 @@ docs/WhoisHistoricalItem.md
 docs/WhoisHistoricalResponse.md
 docs/WhoisOrganization.md
 docs/WhoisPerson.md
+docs/WhoisRecordV3.md
 docs/WhoisResponse.md
 docs/WhoisRole.md
 git_push.sh
@@ -172,6 +180,7 @@ src/model/BulkWhoisRequest.js
 src/model/BulkWhoisResponse.js
 src/model/ContactDetail.js
 src/model/ContactDetailsResponse.js
+src/model/ContactV3.js
 src/model/CountryMetadata.js
 src/model/Currency.js
 src/model/DatabaseFileStatus.js
@@ -188,6 +197,7 @@ src/model/DomainAvailabilityResponse.js
 src/model/DomainReputationInput.js
 src/model/DomainReputationResponse.js
 src/model/EligibilityInfo.js
+src/model/EligibilityInfoV3.js
 src/model/ErrorResponse.js
 src/model/EvidenceSummary.js
 src/model/GeoAsn.js
@@ -208,6 +218,7 @@ src/model/NewlyStatus.js
 src/model/PersonalInformation.js
 src/model/PivotMatch.js
 src/model/RegistrarInformation.js
+src/model/RegistrarInformationV3.js
 src/model/RegistryData.js
 src/model/RelatedIoc.js
 src/model/ReputationIndicators.js
@@ -215,10 +226,13 @@ src/model/ReputationIntelligence.js
 src/model/ReputationSignal.js
 src/model/ReputationSignals.js
 src/model/ResellerContact.js
+src/model/ResellerContactV3.js
 src/model/ReverseDnsResponse.js
 src/model/ReverseDnsResponseV22.js
 src/model/ReverseDnsResponseV23.js
+src/model/ReverseWhoisCountResponse.js
 src/model/ReverseWhoisResponse.js
+src/model/ReverseWhoisV3Response.js
 src/model/RiskCategory.js
 src/model/Route.js
 src/model/SignupFraudDomain.js
@@ -237,6 +251,7 @@ src/model/SslCertificatePolicy.js
 src/model/SslExtensionsInfo.js
 src/model/SslPublicKeyInfo.js
 src/model/SslResponse.js
+src/model/SslResponseV2.js
 src/model/SslUnitInfo.js
 src/model/Subdomain.js
 src/model/SubdomainsResponse.js
@@ -252,6 +267,7 @@ src/model/WhoisHistoricalItem.js
 src/model/WhoisHistoricalResponse.js
 src/model/WhoisOrganization.js
 src/model/WhoisPerson.js
+src/model/WhoisRecordV3.js
 src/model/WhoisResponse.js
 src/model/WhoisRole.js
 test/api/ASNWHOISApi.spec.js
@@ -295,6 +311,7 @@ test/model/BulkWhoisRequest.spec.js
 test/model/BulkWhoisResponse.spec.js
 test/model/ContactDetail.spec.js
 test/model/ContactDetailsResponse.spec.js
+test/model/ContactV3.spec.js
 test/model/CountryMetadata.spec.js
 test/model/Currency.spec.js
 test/model/DatabaseFileStatus.spec.js
@@ -311,6 +328,7 @@ test/model/DomainAvailabilityResponse.spec.js
 test/model/DomainReputationInput.spec.js
 test/model/DomainReputationResponse.spec.js
 test/model/EligibilityInfo.spec.js
+test/model/EligibilityInfoV3.spec.js
 test/model/ErrorResponse.spec.js
 test/model/EvidenceSummary.spec.js
 test/model/GeoAsn.spec.js
@@ -331,6 +349,7 @@ test/model/NewlyStatus.spec.js
 test/model/PersonalInformation.spec.js
 test/model/PivotMatch.spec.js
 test/model/RegistrarInformation.spec.js
+test/model/RegistrarInformationV3.spec.js
 test/model/RegistryData.spec.js
 test/model/RelatedIoc.spec.js
 test/model/ReputationIndicators.spec.js
@@ -338,10 +357,13 @@ test/model/ReputationIntelligence.spec.js
 test/model/ReputationSignal.spec.js
 test/model/ReputationSignals.spec.js
 test/model/ResellerContact.spec.js
+test/model/ResellerContactV3.spec.js
 test/model/ReverseDnsResponse.spec.js
 test/model/ReverseDnsResponseV22.spec.js
 test/model/ReverseDnsResponseV23.spec.js
+test/model/ReverseWhoisCountResponse.spec.js
 test/model/ReverseWhoisResponse.spec.js
+test/model/ReverseWhoisV3Response.spec.js
 test/model/RiskCategory.spec.js
 test/model/Route.spec.js
 test/model/SignupFraudDomain.spec.js
@@ -360,6 +382,7 @@ test/model/SslCertificatePolicy.spec.js
 test/model/SslExtensionsInfo.spec.js
 test/model/SslPublicKeyInfo.spec.js
 test/model/SslResponse.spec.js
+test/model/SslResponseV2.spec.js
 test/model/SslUnitInfo.spec.js
 test/model/Subdomain.spec.js
 test/model/SubdomainsResponse.spec.js
@@ -375,5 +398,6 @@ test/model/WhoisHistoricalItem.spec.js
 test/model/WhoisHistoricalResponse.spec.js
 test/model/WhoisOrganization.spec.js
 test/model/WhoisPerson.spec.js
+test/model/WhoisRecordV3.spec.js
 test/model/WhoisResponse.spec.js
 test/model/WhoisRole.spec.js

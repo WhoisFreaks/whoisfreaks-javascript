@@ -19,7 +19,7 @@ import SnapshotStatus from '../model/SnapshotStatus';
 /**
 * DatabasesIPSecurity service.
 * @module api/DatabasesIPSecurityApi
-* @version 0.26.0
+* @version 0.27.0
 */
 export default class DatabasesIPSecurityApi {
 

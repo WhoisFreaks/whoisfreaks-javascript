@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The ApiCredits model module.
  * @module model/ApiCredits
- * @version 0.26.0
+ * @version 0.27.0
  */
 class ApiCredits {
     /**

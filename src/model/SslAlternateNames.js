@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SslAlternateNames model module.
  * @module model/SslAlternateNames
- * @version 0.26.0
+ * @version 0.27.0
  */
 class SslAlternateNames {
     /**

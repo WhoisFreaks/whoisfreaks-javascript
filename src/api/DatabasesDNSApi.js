@@ -18,7 +18,7 @@ import ErrorResponse from '../model/ErrorResponse';
 /**
 * DatabasesDNS service.
 * @module api/DatabasesDNSApi
-* @version 0.26.0
+* @version 0.27.0
 */
 export default class DatabasesDNSApi {
 
