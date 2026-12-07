@@ -17,7 +17,7 @@ import DnsResponse from './DnsResponse';
 /**
  * The ReverseDnsResponse model module.
  * @module model/ReverseDnsResponse
- * @version 0.25.1
+ * @version 0.26.0
  */
 class ReverseDnsResponse {
     /**

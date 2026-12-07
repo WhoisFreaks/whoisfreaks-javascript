@@ -14,12 +14,13 @@
 
 import ApiClient from "../ApiClient";
 import ErrorResponse from '../model/ErrorResponse';
+import TyposquatSubdomainsResponse from '../model/TyposquatSubdomainsResponse';
 import TyposquattingResponse from '../model/TyposquattingResponse';
 
 /**
 * Typosquatting service.
 * @module api/TyposquattingApi
-* @version 0.25.1
+* @version 0.26.0
 */
 export default class TyposquattingApi {
 
@@ -34,6 +35,62 @@ export default class TyposquattingApi {
         this.apiClient = apiClient || ApiClient.instance;
     }
 
+
+
+    /**
+     * Subdomain Typosquatting Lookup
+     * Find subdomains that carry a typo variant of a brand as one of their labels, such as login.paypa1.example.com. Phishing pages often hide the brand in the subdomain of an unrelated domain, so these hosts never show up in a domain typosquatting search. Pass either keyword or pattern, not both. 5 credits per page.
+     * @param {Object} opts Optional parameters
+     * @param {String} [keyword] Brand or label to find typo variants for. 3 to 63 characters, letters, digits and hyphens, a single label with no dots, and it cannot start or end with a hyphen.
+     * @param {String} [pattern] Wildcard search string, where '*' matches any characters and '?' matches one. At most 2 wildcards, at least 5 characters besides the wildcards, and no more than 63 characters in total.
+     * @param {String} [pageToken] Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern.
+     * @param {Number} [fetchSize = 100)] Subdomains per page. 100 when the parameter is left out, and values above 10000 are capped at 10000.
+     * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing data of type {@link module:model/TyposquatSubdomainsResponse} and HTTP response
+     */
+    subdomainTyposquattingWithHttpInfo(opts) {
+      opts = opts || {};
+      let postBody = null;
+
+      let pathParams = {
+      };
+      let queryParams = {
+        'keyword': opts['keyword'],
+        'pattern': opts['pattern'],
+        'pageToken': opts['pageToken'],
+        'fetch_size': opts['fetchSize']
+      };
+      let headerParams = {
+      };
+      let formParams = {
+      };
+
+      let authNames = ['ApiKeyAuth'];
+      let contentTypes = [];
+      let accepts = ['application/json'];
+      let returnType = TyposquatSubdomainsResponse;
+      return this.apiClient.callApi(
+        '/v3.0/subdomains/typos', 'GET',
+        pathParams, queryParams, headerParams, formParams, postBody,
+        authNames, contentTypes, accepts, returnType, null
+      );
+    }
+
+    /**
+     * Subdomain Typosquatting Lookup
+     * Find subdomains that carry a typo variant of a brand as one of their labels, such as login.paypa1.example.com. Phishing pages often hide the brand in the subdomain of an unrelated domain, so these hosts never show up in a domain typosquatting search. Pass either keyword or pattern, not both. 5 credits per page.
+     * @param {Object} opts Optional parameters
+     * @param {String} opts.keyword Brand or label to find typo variants for. 3 to 63 characters, letters, digits and hyphens, a single label with no dots, and it cannot start or end with a hyphen.
+     * @param {String} opts.pattern Wildcard search string, where '*' matches any characters and '?' matches one. At most 2 wildcards, at least 5 characters besides the wildcards, and no more than 63 characters in total.
+     * @param {String} opts.pageToken Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern.
+     * @param {Number} opts.fetchSize Subdomains per page. 100 when the parameter is left out, and values above 10000 are capped at 10000. (default to 100)
+     * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with data of type {@link module:model/TyposquatSubdomainsResponse}
+     */
+    subdomainTyposquatting(opts) {
+      return this.subdomainTyposquattingWithHttpInfo(opts)
+        .then(function(response_and_data) {
+          return response_and_data.data;
+        });
+    }
 
 
     /**

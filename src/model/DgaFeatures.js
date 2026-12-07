@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The DgaFeatures model module.
  * @module model/DgaFeatures
- * @version 0.25.1
+ * @version 0.26.0
  */
 class DgaFeatures {
     /**

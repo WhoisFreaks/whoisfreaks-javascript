@@ -19,7 +19,7 @@ import SubdomainsResponse from '../model/SubdomainsResponse';
 /**
 * Subdomains service.
 * @module api/SubdomainsApi
-* @version 0.25.1
+* @version 0.26.0
 */
 export default class SubdomainsApi {
 

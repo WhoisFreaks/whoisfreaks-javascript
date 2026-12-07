@@ -17,7 +17,7 @@ import DgaFeatures from './DgaFeatures';
 /**
  * The DgaScore model module.
  * @module model/DgaScore
- * @version 0.25.1
+ * @version 0.26.0
  */
 class DgaScore {
     /**

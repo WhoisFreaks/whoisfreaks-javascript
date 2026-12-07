@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SslPublicKeyInfo model module.
  * @module model/SslPublicKeyInfo
- * @version 0.25.1
+ * @version 0.26.0
  */
 class SslPublicKeyInfo {
     /**

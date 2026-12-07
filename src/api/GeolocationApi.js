@@ -20,7 +20,7 @@ import GeolocationResponse from '../model/GeolocationResponse';
 /**
 * Geolocation service.
 * @module api/GeolocationApi
-* @version 0.25.1
+* @version 0.26.0
 */
 export default class GeolocationApi {
 

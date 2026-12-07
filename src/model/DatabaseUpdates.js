@@ -17,7 +17,7 @@ import UpdateFrequencies from './UpdateFrequencies';
 /**
  * The DatabaseUpdates model module.
  * @module model/DatabaseUpdates
- * @version 0.25.1
+ * @version 0.26.0
  */
 class DatabaseUpdates {
     /**

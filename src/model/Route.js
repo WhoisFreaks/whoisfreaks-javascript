@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The Route model module.
  * @module model/Route
- * @version 0.25.1
+ * @version 0.26.0
  */
 class Route {
     /**

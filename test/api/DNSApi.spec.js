@@ -68,6 +68,26 @@
         done();
       });
     });
+    describe('dnsHistoricalV22', function() {
+      it('should call dnsHistoricalV22 successfully', function(done) {
+        //uncomment below and update the code to test dnsHistoricalV22
+        //instance.dnsHistoricalV22(function(error) {
+        //  if (error) throw error;
+        //expect().to.be();
+        //});
+        done();
+      });
+    });
+    describe('dnsHistoricalV23', function() {
+      it('should call dnsHistoricalV23 successfully', function(done) {
+        //uncomment below and update the code to test dnsHistoricalV23
+        //instance.dnsHistoricalV23(function(error) {
+        //  if (error) throw error;
+        //expect().to.be();
+        //});
+        done();
+      });
+    });
     describe('dnsLive', function() {
       it('should call dnsLive successfully', function(done) {
         //uncomment below and update the code to test dnsLive
@@ -82,6 +102,26 @@
       it('should call dnsReverse successfully', function(done) {
         //uncomment below and update the code to test dnsReverse
         //instance.dnsReverse(function(error) {
+        //  if (error) throw error;
+        //expect().to.be();
+        //});
+        done();
+      });
+    });
+    describe('dnsReverseV22', function() {
+      it('should call dnsReverseV22 successfully', function(done) {
+        //uncomment below and update the code to test dnsReverseV22
+        //instance.dnsReverseV22(function(error) {
+        //  if (error) throw error;
+        //expect().to.be();
+        //});
+        done();
+      });
+    });
+    describe('dnsReverseV23', function() {
+      it('should call dnsReverseV23 successfully', function(done) {
+        //uncomment below and update the code to test dnsReverseV23
+        //instance.dnsReverseV23(function(error) {
         //  if (error) throw error;
         //expect().to.be();
         //});

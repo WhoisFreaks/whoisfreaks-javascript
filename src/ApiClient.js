@@ -16,7 +16,7 @@ import superagent from "superagent";
 
 /**
 * @module ApiClient
-* @version 0.25.1
+* @version 0.26.0
 */
 
 /**
@@ -54,7 +54,7 @@ class ApiClient {
          * @default {}
          */
         this.defaultHeaders = {
-            'User-Agent': 'OpenAPI-Generator/0.25.1/Javascript'
+            'User-Agent': 'OpenAPI-Generator/0.26.0/Javascript'
         };
 
         /**
@@ -112,7 +112,7 @@ class ApiClient {
             return '';
         }
         if (param instanceof Date) {
-            return param.toJSON();
+            return param.toISOString().substring(0, 10);
         }
         if (ApiClient.canBeJsonified(param)) {
             return JSON.stringify(param);
@@ -377,6 +377,15 @@ class ApiClient {
     }
 
 
+    stream(call) {
+        this.streamNext = true;
+        try {
+            return new Promise((resolve) => resolve(call()));
+        } finally {
+            this.streamNext = false;
+        }
+    }
+
    /**
     * Invokes the REST service using the supplied settings and parameters.
     * @param {String} path The base URL to invoke.
@@ -397,6 +406,9 @@ class ApiClient {
     callApi(path, httpMethod, pathParams,
         queryParams, headerParams, formParams, bodyParam, authNames, contentTypes, accepts,
         returnType, apiBasePath) {
+
+        var streamResponse = this.streamNext === true;
+        this.streamNext = false;
 
         var url = this.buildUrl(path, pathParams, apiBasePath);
         var request = superagent(httpMethod, url);
@@ -491,6 +503,58 @@ class ApiClient {
             else {
                 request.withCredentials();
             }
+        }
+
+        if (streamResponse) {
+            var errorBody = null;
+            request.set('Accept-Encoding', 'identity');
+            request.buffer(false);
+            request.maxResponseSize(Number.MAX_SAFE_INTEGER);
+            request.parse((res, done) => {
+                if (res.statusCode >= 200 && res.statusCode < 300) {
+                    res.pause();
+                    done(null);
+                    return;
+                }
+                errorBody = new Promise((resolveBody) => {
+                    var chunks = [];
+                    res.on('data', (chunk) => chunks.push(chunk));
+                    res.on('error', () => resolveBody(undefined));
+                    res.on('end', () => {
+                        var text = Buffer.concat(chunks).toString('utf8');
+                        if (this.isJsonMime(res.headers['content-type'])) {
+                            try {
+                                text = JSON.parse(text);
+                            } catch (e) {}
+                        }
+                        resolveBody(text);
+                        done(null, text);
+                    });
+                });
+            });
+            return new Promise((resolve, reject) => {
+                request.end((error, response) => {
+                    if (!error) {
+                        response.on('error', () => {});
+                        resolve({data: response.res, response});
+                        return;
+                    }
+                    var err = {error};
+                    if (response) {
+                        err.status = response.status;
+                        err.statusText = response.statusText;
+                        err.response = response;
+                    }
+                    if (!errorBody) {
+                        reject(err);
+                        return;
+                    }
+                    errorBody.then((body) => {
+                        err.body = body;
+                        reject(err);
+                    });
+                });
+            });
         }
 
         return new Promise((resolve, reject) => {

@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The ApiSubscription model module.
  * @module model/ApiSubscription
- * @version 0.25.1
+ * @version 0.26.0
  */
 class ApiSubscription {
     /**

@@ -23,6 +23,7 @@ import BulkDnsResponse from './model/BulkDnsResponse';
 import BulkDomainAvailabilityRequest from './model/BulkDomainAvailabilityRequest';
 import BulkDomainAvailabilityResponse from './model/BulkDomainAvailabilityResponse';
 import BulkGeolocationRequest from './model/BulkGeolocationRequest';
+import BulkIpReputationV2Request from './model/BulkIpReputationV2Request';
 import BulkWhoisItem from './model/BulkWhoisItem';
 import BulkWhoisRequest from './model/BulkWhoisRequest';
 import BulkWhoisResponse from './model/BulkWhoisResponse';
@@ -36,6 +37,7 @@ import DateRangeStatus from './model/DateRangeStatus';
 import DgaFeatures from './model/DgaFeatures';
 import DgaScore from './model/DgaScore';
 import DnsBulkRequest from './model/DnsBulkRequest';
+import DnsEntryV22 from './model/DnsEntryV22';
 import DnsRecord from './model/DnsRecord';
 import DnsResponse from './model/DnsResponse';
 import DomainAvailabilityItem from './model/DomainAvailabilityItem';
@@ -50,6 +52,7 @@ import GeoCompany from './model/GeoCompany';
 import GeoNetwork from './model/GeoNetwork';
 import GeolocationResponse from './model/GeolocationResponse';
 import HistoricalDnsResponse from './model/HistoricalDnsResponse';
+import HistoricalDnsResponseV22 from './model/HistoricalDnsResponseV22';
 import InetNum from './model/InetNum';
 import IpLocation from './model/IpLocation';
 import IpReputationResponse from './model/IpReputationResponse';
@@ -70,6 +73,8 @@ import ReputationSignal from './model/ReputationSignal';
 import ReputationSignals from './model/ReputationSignals';
 import ResellerContact from './model/ResellerContact';
 import ReverseDnsResponse from './model/ReverseDnsResponse';
+import ReverseDnsResponseV22 from './model/ReverseDnsResponseV22';
+import ReverseDnsResponseV23 from './model/ReverseDnsResponseV23';
 import ReverseWhoisResponse from './model/ReverseWhoisResponse';
 import RiskCategory from './model/RiskCategory';
 import Route from './model/Route';
@@ -95,6 +100,8 @@ import SubdomainsResponse from './model/SubdomainsResponse';
 import ThreatFeedStatus from './model/ThreatFeedStatus';
 import ThreatSource from './model/ThreatSource';
 import TrustSignals from './model/TrustSignals';
+import TyposquatSubdomain from './model/TyposquatSubdomain';
+import TyposquatSubdomainsResponse from './model/TyposquatSubdomainsResponse';
 import TyposquattingDomain from './model/TyposquattingDomain';
 import TyposquattingResponse from './model/TyposquattingResponse';
 import UpdateFrequencies from './model/UpdateFrequencies';
@@ -115,6 +122,7 @@ import DatabasesIPGeolocationApi from './api/DatabasesIPGeolocationApi';
 import DatabasesIPSecurityApi from './api/DatabasesIPSecurityApi';
 import DatabasesIPWHOISApi from './api/DatabasesIPWHOISApi';
 import DatabasesNewlyRegisteredApi from './api/DatabasesNewlyRegisteredApi';
+import DatabasesStreamingApi from './api/DatabasesStreamingApi';
 import DatabasesSubdomainsApi from './api/DatabasesSubdomainsApi';
 import DatabasesThreatFeedApi from './api/DatabasesThreatFeedApi';
 import DatabasesWHOISApi from './api/DatabasesWHOISApi';
@@ -159,7 +167,7 @@ import WHOISApi from './api/WHOISApi';
 * </pre>
 * </p>
 * @module index
-* @version 0.25.1
+* @version 0.26.0
 */
 export {
     /**
@@ -227,6 +235,12 @@ export {
      * @property {module:model/BulkGeolocationRequest}
      */
     BulkGeolocationRequest,
+
+    /**
+     * The BulkIpReputationV2Request model constructor.
+     * @property {module:model/BulkIpReputationV2Request}
+     */
+    BulkIpReputationV2Request,
 
     /**
      * The BulkWhoisItem model constructor.
@@ -305,6 +319,12 @@ export {
      * @property {module:model/DnsBulkRequest}
      */
     DnsBulkRequest,
+
+    /**
+     * The DnsEntryV22 model constructor.
+     * @property {module:model/DnsEntryV22}
+     */
+    DnsEntryV22,
 
     /**
      * The DnsRecord model constructor.
@@ -389,6 +409,12 @@ export {
      * @property {module:model/HistoricalDnsResponse}
      */
     HistoricalDnsResponse,
+
+    /**
+     * The HistoricalDnsResponseV22 model constructor.
+     * @property {module:model/HistoricalDnsResponseV22}
+     */
+    HistoricalDnsResponseV22,
 
     /**
      * The InetNum model constructor.
@@ -509,6 +535,18 @@ export {
      * @property {module:model/ReverseDnsResponse}
      */
     ReverseDnsResponse,
+
+    /**
+     * The ReverseDnsResponseV22 model constructor.
+     * @property {module:model/ReverseDnsResponseV22}
+     */
+    ReverseDnsResponseV22,
+
+    /**
+     * The ReverseDnsResponseV23 model constructor.
+     * @property {module:model/ReverseDnsResponseV23}
+     */
+    ReverseDnsResponseV23,
 
     /**
      * The ReverseWhoisResponse model constructor.
@@ -661,6 +699,18 @@ export {
     TrustSignals,
 
     /**
+     * The TyposquatSubdomain model constructor.
+     * @property {module:model/TyposquatSubdomain}
+     */
+    TyposquatSubdomain,
+
+    /**
+     * The TyposquatSubdomainsResponse model constructor.
+     * @property {module:model/TyposquatSubdomainsResponse}
+     */
+    TyposquatSubdomainsResponse,
+
+    /**
      * The TyposquattingDomain model constructor.
      * @property {module:model/TyposquattingDomain}
      */
@@ -779,6 +829,12 @@ export {
     * @property {module:api/DatabasesNewlyRegisteredApi}
     */
     DatabasesNewlyRegisteredApi,
+
+    /**
+    * The DatabasesStreamingApi service constructor.
+    * @property {module:api/DatabasesStreamingApi}
+    */
+    DatabasesStreamingApi,
 
     /**
     * The DatabasesSubdomainsApi service constructor.

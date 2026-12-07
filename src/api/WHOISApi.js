@@ -23,7 +23,7 @@ import WhoisResponse from '../model/WhoisResponse';
 /**
 * WHOIS service.
 * @module api/WHOISApi
-* @version 0.25.1
+* @version 0.26.0
 */
 export default class WHOISApi {
 
@@ -202,27 +202,34 @@ export default class WHOISApi {
 
 
     /**
-     * Reverse WHOIS lookup by keyword
-     * @param {String} keyword Keyword to search across WHOIS records
+     * Reverse WHOIS lookup by keyword, email, owner or company
+     * Find every domain whose WHOIS record carries a keyword, email, owner name or company. Pass exactly one of keyword, email, owner or company. Results are paginated 100 domains per page.
      * @param {Object} opts Optional parameters
+     * @param {String} [keyword] Domain keyword to search for. Matches every domain that contains it unless exact is true.
      * @param {Number} [page] Page number
      * @param {module:model/String} [format] 
+     * @param {String} [email] Email address in the WHOIS record, matched exactly or as a regex.
+     * @param {String} [owner] Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true.
+     * @param {String} [company] Company name in the WHOIS record. Matched as a phrase unless exact is true.
+     * @param {module:model/String} [mode = 'default')] default returns each full WHOIS record. mini returns only num, domain_name, create_date, update_date, expiry_date and the registrant's name, email and company_name.
+     * @param {Boolean} [exact = false)] Set true to match keyword, owner or company exactly. Defaults to false.
      * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing data of type {@link module:model/ReverseWhoisResponse} and HTTP response
      */
-    whoisReverseWithHttpInfo(keyword, opts) {
+    whoisReverseWithHttpInfo(opts) {
       opts = opts || {};
       let postBody = null;
-      // verify the required parameter 'keyword' is set
-      if (keyword === undefined || keyword === null) {
-        throw new Error("Missing the required parameter 'keyword' when calling whoisReverse");
-      }
 
       let pathParams = {
       };
       let queryParams = {
-        'keyword': keyword,
+        'keyword': opts['keyword'],
         'page': opts['page'],
-        'format': opts['format']
+        'format': opts['format'],
+        'email': opts['email'],
+        'owner': opts['owner'],
+        'company': opts['company'],
+        'mode': opts['mode'],
+        'exact': opts['exact']
       };
       let headerParams = {
       };
@@ -241,15 +248,21 @@ export default class WHOISApi {
     }
 
     /**
-     * Reverse WHOIS lookup by keyword
-     * @param {String} keyword Keyword to search across WHOIS records
+     * Reverse WHOIS lookup by keyword, email, owner or company
+     * Find every domain whose WHOIS record carries a keyword, email, owner name or company. Pass exactly one of keyword, email, owner or company. Results are paginated 100 domains per page.
      * @param {Object} opts Optional parameters
+     * @param {String} opts.keyword Domain keyword to search for. Matches every domain that contains it unless exact is true.
      * @param {Number} opts.page Page number
      * @param {module:model/String} opts.format 
+     * @param {String} opts.email Email address in the WHOIS record, matched exactly or as a regex.
+     * @param {String} opts.owner Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true.
+     * @param {String} opts.company Company name in the WHOIS record. Matched as a phrase unless exact is true.
+     * @param {module:model/String} opts.mode default returns each full WHOIS record. mini returns only num, domain_name, create_date, update_date, expiry_date and the registrant's name, email and company_name. (default to 'default')
+     * @param {Boolean} opts.exact Set true to match keyword, owner or company exactly. Defaults to false. (default to false)
      * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with data of type {@link module:model/ReverseWhoisResponse}
      */
-    whoisReverse(keyword, opts) {
-      return this.whoisReverseWithHttpInfo(keyword, opts)
+    whoisReverse(opts) {
+      return this.whoisReverseWithHttpInfo(opts)
         .then(function(response_and_data) {
           return response_and_data.data;
         });

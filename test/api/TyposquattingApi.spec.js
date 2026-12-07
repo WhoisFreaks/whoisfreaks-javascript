@@ -48,6 +48,16 @@
   }
 
   describe('TyposquattingApi', function() {
+    describe('subdomainTyposquatting', function() {
+      it('should call subdomainTyposquatting successfully', function(done) {
+        //uncomment below and update the code to test subdomainTyposquatting
+        //instance.subdomainTyposquatting(function(error) {
+        //  if (error) throw error;
+        //expect().to.be();
+        //});
+        done();
+      });
+    });
     describe('typosquatting', function() {
       it('should call typosquatting successfully', function(done) {
         //uncomment below and update the code to test typosquatting

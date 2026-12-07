@@ -18,12 +18,15 @@ import DnsBulkRequest from '../model/DnsBulkRequest';
 import DnsResponse from '../model/DnsResponse';
 import ErrorResponse from '../model/ErrorResponse';
 import HistoricalDnsResponse from '../model/HistoricalDnsResponse';
+import HistoricalDnsResponseV22 from '../model/HistoricalDnsResponseV22';
 import ReverseDnsResponse from '../model/ReverseDnsResponse';
+import ReverseDnsResponseV22 from '../model/ReverseDnsResponseV22';
+import ReverseDnsResponseV23 from '../model/ReverseDnsResponseV23';
 
 /**
 * DNS service.
 * @module api/DNSApi
-* @version 0.25.1
+* @version 0.26.0
 */
 export default class DNSApi {
 
@@ -165,6 +168,146 @@ export default class DNSApi {
 
 
     /**
+     * Historical DNS Lookup (v2.2)
+     * Same records as /v2.0/dns/historical, with two differences. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 2 credits per page (100 records/page).
+     * @param {String} domainName Domain to look up.
+     * @param {String} type Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.
+     * @param {Object} opts Optional parameters
+     * @param {Number} [page = 1)] Page of results to return. Defaults to 1.
+     * @param {module:model/String} [sort] Sort direction. Omit to leave the results unsorted.
+     * @param {module:model/String} [sortBy = 'lastSeen')] Field to sort on. Only applies when sort is given.
+     * @param {module:model/String} [format = 'json')] 
+     * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing data of type {@link module:model/HistoricalDnsResponseV22} and HTTP response
+     */
+    dnsHistoricalV22WithHttpInfo(domainName, type, opts) {
+      opts = opts || {};
+      let postBody = null;
+      // verify the required parameter 'domainName' is set
+      if (domainName === undefined || domainName === null) {
+        throw new Error("Missing the required parameter 'domainName' when calling dnsHistoricalV22");
+      }
+      // verify the required parameter 'type' is set
+      if (type === undefined || type === null) {
+        throw new Error("Missing the required parameter 'type' when calling dnsHistoricalV22");
+      }
+
+      let pathParams = {
+      };
+      let queryParams = {
+        'domainName': domainName,
+        'type': type,
+        'page': opts['page'],
+        'sort': opts['sort'],
+        'sortBy': opts['sortBy'],
+        'format': opts['format']
+      };
+      let headerParams = {
+      };
+      let formParams = {
+      };
+
+      let authNames = ['ApiKeyAuth'];
+      let contentTypes = [];
+      let accepts = ['application/json'];
+      let returnType = HistoricalDnsResponseV22;
+      return this.apiClient.callApi(
+        '/v2.2/dns/historical', 'GET',
+        pathParams, queryParams, headerParams, formParams, postBody,
+        authNames, contentTypes, accepts, returnType, null
+      );
+    }
+
+    /**
+     * Historical DNS Lookup (v2.2)
+     * Same records as /v2.0/dns/historical, with two differences. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 2 credits per page (100 records/page).
+     * @param {String} domainName Domain to look up.
+     * @param {String} type Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.
+     * @param {Object} opts Optional parameters
+     * @param {Number} opts.page Page of results to return. Defaults to 1. (default to 1)
+     * @param {module:model/String} opts.sort Sort direction. Omit to leave the results unsorted.
+     * @param {module:model/String} opts.sortBy Field to sort on. Only applies when sort is given. (default to 'lastSeen')
+     * @param {module:model/String} opts.format  (default to 'json')
+     * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with data of type {@link module:model/HistoricalDnsResponseV22}
+     */
+    dnsHistoricalV22(domainName, type, opts) {
+      return this.dnsHistoricalV22WithHttpInfo(domainName, type, opts)
+        .then(function(response_and_data) {
+          return response_and_data.data;
+        });
+    }
+
+
+    /**
+     * Historical DNS Lookup (v2.3)
+     * Same response as /v2.2/dns/historical. The difference is in error handling. Up to v2.2 a query that failed or ran past the server time limit still returned HTTP 200 with totalRecords 0, which was indistinguishable from a domain with no history. From v2.3 that case returns HTTP 408 instead. 2 credits per page (100 records/page).
+     * @param {String} domainName Domain to look up.
+     * @param {String} type Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.
+     * @param {Object} opts Optional parameters
+     * @param {Number} [page = 1)] Page of results to return. Defaults to 1.
+     * @param {module:model/String} [sort] Sort direction. Omit to leave the results unsorted.
+     * @param {module:model/String} [sortBy = 'lastSeen')] Field to sort on. Only applies when sort is given.
+     * @param {module:model/String} [format = 'json')] 
+     * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing data of type {@link module:model/HistoricalDnsResponseV22} and HTTP response
+     */
+    dnsHistoricalV23WithHttpInfo(domainName, type, opts) {
+      opts = opts || {};
+      let postBody = null;
+      // verify the required parameter 'domainName' is set
+      if (domainName === undefined || domainName === null) {
+        throw new Error("Missing the required parameter 'domainName' when calling dnsHistoricalV23");
+      }
+      // verify the required parameter 'type' is set
+      if (type === undefined || type === null) {
+        throw new Error("Missing the required parameter 'type' when calling dnsHistoricalV23");
+      }
+
+      let pathParams = {
+      };
+      let queryParams = {
+        'domainName': domainName,
+        'type': type,
+        'page': opts['page'],
+        'sort': opts['sort'],
+        'sortBy': opts['sortBy'],
+        'format': opts['format']
+      };
+      let headerParams = {
+      };
+      let formParams = {
+      };
+
+      let authNames = ['ApiKeyAuth'];
+      let contentTypes = [];
+      let accepts = ['application/json'];
+      let returnType = HistoricalDnsResponseV22;
+      return this.apiClient.callApi(
+        '/v2.3/dns/historical', 'GET',
+        pathParams, queryParams, headerParams, formParams, postBody,
+        authNames, contentTypes, accepts, returnType, null
+      );
+    }
+
+    /**
+     * Historical DNS Lookup (v2.3)
+     * Same response as /v2.2/dns/historical. The difference is in error handling. Up to v2.2 a query that failed or ran past the server time limit still returned HTTP 200 with totalRecords 0, which was indistinguishable from a domain with no history. From v2.3 that case returns HTTP 408 instead. 2 credits per page (100 records/page).
+     * @param {String} domainName Domain to look up.
+     * @param {String} type Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.
+     * @param {Object} opts Optional parameters
+     * @param {Number} opts.page Page of results to return. Defaults to 1. (default to 1)
+     * @param {module:model/String} opts.sort Sort direction. Omit to leave the results unsorted.
+     * @param {module:model/String} opts.sortBy Field to sort on. Only applies when sort is given. (default to 'lastSeen')
+     * @param {module:model/String} opts.format  (default to 'json')
+     * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with data of type {@link module:model/HistoricalDnsResponseV22}
+     */
+    dnsHistoricalV23(domainName, type, opts) {
+      return this.dnsHistoricalV23WithHttpInfo(domainName, type, opts)
+        .then(function(response_and_data) {
+          return response_and_data.data;
+        });
+    }
+
+
+    /**
      * Live DNS Lookup
      * Real-time DNS record lookup. 1 credit per query.
      * @param {String} type all or comma-separated: A,MX,NS,TXT,SOA,SPF,AAAA,CNAME
@@ -230,9 +373,10 @@ export default class DNSApi {
      * @param {String} value IP, CIDR, or record value
      * @param {module:model/String} type 
      * @param {Object} opts Optional parameters
-     * @param {Boolean} [exact = true)] 
+     * @param {Boolean} [exact = false)] Set true to match value exactly. Defaults to false, where value is treated as a pattern and '*' matches any characters. Ignored for A and AAAA records, which always match the IP.
      * @param {Number} [page = 1)] 
      * @param {module:model/String} [format = 'json')] 
+     * @param {module:model/String} [sort] Sort direction. Omit to leave the results unsorted.
      * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing data of type {@link module:model/ReverseDnsResponse} and HTTP response
      */
     dnsReverseWithHttpInfo(value, type, opts) {
@@ -254,7 +398,8 @@ export default class DNSApi {
         'type': type,
         'exact': opts['exact'],
         'page': opts['page'],
-        'format': opts['format']
+        'format': opts['format'],
+        'sort': opts['sort']
       };
       let headerParams = {
       };
@@ -278,13 +423,160 @@ export default class DNSApi {
      * @param {String} value IP, CIDR, or record value
      * @param {module:model/String} type 
      * @param {Object} opts Optional parameters
-     * @param {Boolean} opts.exact  (default to true)
+     * @param {Boolean} opts.exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and '*' matches any characters. Ignored for A and AAAA records, which always match the IP. (default to false)
      * @param {Number} opts.page  (default to 1)
      * @param {module:model/String} opts.format  (default to 'json')
+     * @param {module:model/String} opts.sort Sort direction. Omit to leave the results unsorted.
      * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with data of type {@link module:model/ReverseDnsResponse}
      */
     dnsReverse(value, type, opts) {
       return this.dnsReverseWithHttpInfo(value, type, opts)
+        .then(function(response_and_data) {
+          return response_and_data.data;
+        });
+    }
+
+
+    /**
+     * Reverse DNS Lookup (v2.2)
+     * Same search as /v2.1/dns/reverse. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 5 credits per page.
+     * @param {String} value IP, CIDR, or record value
+     * @param {module:model/String} type DNS record type to search by.
+     * @param {Object} opts Optional parameters
+     * @param {Boolean} [exact = false)] Set true to match value exactly. Defaults to false, where value is treated as a pattern and '*' matches any characters. Ignored for A and AAAA records, which always match the IP.
+     * @param {Number} [page = 1)] Page of results to return. Defaults to 1.
+     * @param {module:model/String} [sort] Sort direction. Omit to leave the results unsorted.
+     * @param {module:model/String} [sortBy = 'lastSeen')] Field to sort on. Only applies when sort is given.
+     * @param {module:model/String} [format = 'json')] 
+     * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing data of type {@link module:model/ReverseDnsResponseV22} and HTTP response
+     */
+    dnsReverseV22WithHttpInfo(value, type, opts) {
+      opts = opts || {};
+      let postBody = null;
+      // verify the required parameter 'value' is set
+      if (value === undefined || value === null) {
+        throw new Error("Missing the required parameter 'value' when calling dnsReverseV22");
+      }
+      // verify the required parameter 'type' is set
+      if (type === undefined || type === null) {
+        throw new Error("Missing the required parameter 'type' when calling dnsReverseV22");
+      }
+
+      let pathParams = {
+      };
+      let queryParams = {
+        'value': value,
+        'type': type,
+        'exact': opts['exact'],
+        'page': opts['page'],
+        'sort': opts['sort'],
+        'sortBy': opts['sortBy'],
+        'format': opts['format']
+      };
+      let headerParams = {
+      };
+      let formParams = {
+      };
+
+      let authNames = ['ApiKeyAuth'];
+      let contentTypes = [];
+      let accepts = ['application/json'];
+      let returnType = ReverseDnsResponseV22;
+      return this.apiClient.callApi(
+        '/v2.2/dns/reverse', 'GET',
+        pathParams, queryParams, headerParams, formParams, postBody,
+        authNames, contentTypes, accepts, returnType, null
+      );
+    }
+
+    /**
+     * Reverse DNS Lookup (v2.2)
+     * Same search as /v2.1/dns/reverse. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 5 credits per page.
+     * @param {String} value IP, CIDR, or record value
+     * @param {module:model/String} type DNS record type to search by.
+     * @param {Object} opts Optional parameters
+     * @param {Boolean} opts.exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and '*' matches any characters. Ignored for A and AAAA records, which always match the IP. (default to false)
+     * @param {Number} opts.page Page of results to return. Defaults to 1. (default to 1)
+     * @param {module:model/String} opts.sort Sort direction. Omit to leave the results unsorted.
+     * @param {module:model/String} opts.sortBy Field to sort on. Only applies when sort is given. (default to 'lastSeen')
+     * @param {module:model/String} opts.format  (default to 'json')
+     * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with data of type {@link module:model/ReverseDnsResponseV22}
+     */
+    dnsReverseV22(value, type, opts) {
+      return this.dnsReverseV22WithHttpInfo(value, type, opts)
+        .then(function(response_and_data) {
+          return response_and_data.data;
+        });
+    }
+
+
+    /**
+     * Reverse DNS Lookup (v2.3)
+     * Same search as /v2.2/dns/reverse, with a bounded total. Counting every match of a broad search can take minutes, so from v2.3 the count stops at 10,000 and totalRecordsCapped reports whether it did. When totalRecordsCapped is true the real total is higher than totalRecords and totalPages is capped with it. Earlier versions still return the exact total. A query that runs past the server time limit returns HTTP 408. 5 credits per page.
+     * @param {String} value IP, CIDR, or record value
+     * @param {module:model/String} type DNS record type to search by.
+     * @param {Object} opts Optional parameters
+     * @param {Boolean} [exact = false)] Set true to match value exactly. Defaults to false, where value is treated as a pattern and '*' matches any characters. Ignored for A and AAAA records, which always match the IP.
+     * @param {Number} [page = 1)] Page of results to return. Defaults to 1.
+     * @param {module:model/String} [sort] Sort direction. Omit to leave the results unsorted.
+     * @param {module:model/String} [sortBy = 'lastSeen')] Field to sort on. Only applies when sort is given.
+     * @param {module:model/String} [format = 'json')] 
+     * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing data of type {@link module:model/ReverseDnsResponseV23} and HTTP response
+     */
+    dnsReverseV23WithHttpInfo(value, type, opts) {
+      opts = opts || {};
+      let postBody = null;
+      // verify the required parameter 'value' is set
+      if (value === undefined || value === null) {
+        throw new Error("Missing the required parameter 'value' when calling dnsReverseV23");
+      }
+      // verify the required parameter 'type' is set
+      if (type === undefined || type === null) {
+        throw new Error("Missing the required parameter 'type' when calling dnsReverseV23");
+      }
+
+      let pathParams = {
+      };
+      let queryParams = {
+        'value': value,
+        'type': type,
+        'exact': opts['exact'],
+        'page': opts['page'],
+        'sort': opts['sort'],
+        'sortBy': opts['sortBy'],
+        'format': opts['format']
+      };
+      let headerParams = {
+      };
+      let formParams = {
+      };
+
+      let authNames = ['ApiKeyAuth'];
+      let contentTypes = [];
+      let accepts = ['application/json'];
+      let returnType = ReverseDnsResponseV23;
+      return this.apiClient.callApi(
+        '/v2.3/dns/reverse', 'GET',
+        pathParams, queryParams, headerParams, formParams, postBody,
+        authNames, contentTypes, accepts, returnType, null
+      );
+    }
+
+    /**
+     * Reverse DNS Lookup (v2.3)
+     * Same search as /v2.2/dns/reverse, with a bounded total. Counting every match of a broad search can take minutes, so from v2.3 the count stops at 10,000 and totalRecordsCapped reports whether it did. When totalRecordsCapped is true the real total is higher than totalRecords and totalPages is capped with it. Earlier versions still return the exact total. A query that runs past the server time limit returns HTTP 408. 5 credits per page.
+     * @param {String} value IP, CIDR, or record value
+     * @param {module:model/String} type DNS record type to search by.
+     * @param {Object} opts Optional parameters
+     * @param {Boolean} opts.exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and '*' matches any characters. Ignored for A and AAAA records, which always match the IP. (default to false)
+     * @param {Number} opts.page Page of results to return. Defaults to 1. (default to 1)
+     * @param {module:model/String} opts.sort Sort direction. Omit to leave the results unsorted.
+     * @param {module:model/String} opts.sortBy Field to sort on. Only applies when sort is given. (default to 'lastSeen')
+     * @param {module:model/String} opts.format  (default to 'json')
+     * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with data of type {@link module:model/ReverseDnsResponseV23}
+     */
+    dnsReverseV23(value, type, opts) {
+      return this.dnsReverseV23WithHttpInfo(value, type, opts)
         .then(function(response_and_data) {
           return response_and_data.data;
         });

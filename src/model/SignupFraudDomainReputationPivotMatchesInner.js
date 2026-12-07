@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SignupFraudDomainReputationPivotMatchesInner model module.
  * @module model/SignupFraudDomainReputationPivotMatchesInner
- * @version 0.25.1
+ * @version 0.26.0
  */
 class SignupFraudDomainReputationPivotMatchesInner {
     /**

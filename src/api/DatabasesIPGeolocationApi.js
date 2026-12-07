@@ -19,7 +19,7 @@ import SnapshotStatus from '../model/SnapshotStatus';
 /**
 * DatabasesIPGeolocation service.
 * @module api/DatabasesIPGeolocationApi
-* @version 0.25.1
+* @version 0.26.0
 */
 export default class DatabasesIPGeolocationApi {
 

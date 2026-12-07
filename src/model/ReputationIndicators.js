@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The ReputationIndicators model module.
  * @module model/ReputationIndicators
- * @version 0.25.1
+ * @version 0.26.0
  */
 class ReputationIndicators {
     /**

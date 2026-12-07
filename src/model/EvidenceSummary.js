@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The EvidenceSummary model module.
  * @module model/EvidenceSummary
- * @version 0.25.1
+ * @version 0.26.0
  */
 class EvidenceSummary {
     /**

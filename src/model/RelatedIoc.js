@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The RelatedIoc model module.
  * @module model/RelatedIoc
- * @version 0.25.1
+ * @version 0.26.0
  */
 class RelatedIoc {
     /**

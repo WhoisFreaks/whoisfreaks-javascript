@@ -22,7 +22,7 @@ import TrustSignals from './TrustSignals';
 /**
  * The DomainReputationResponse model module.
  * @module model/DomainReputationResponse
- * @version 0.25.1
+ * @version 0.26.0
  */
 class DomainReputationResponse {
     /**

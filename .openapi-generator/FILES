@@ -15,6 +15,7 @@ docs/BulkDnsResponse.md
 docs/BulkDomainAvailabilityRequest.md
 docs/BulkDomainAvailabilityResponse.md
 docs/BulkGeolocationRequest.md
+docs/BulkIpReputationV2Request.md
 docs/BulkWhoisItem.md
 docs/BulkWhoisRequest.md
 docs/BulkWhoisResponse.md
@@ -33,6 +34,7 @@ docs/DatabasesIPGeolocationApi.md
 docs/DatabasesIPSecurityApi.md
 docs/DatabasesIPWHOISApi.md
 docs/DatabasesNewlyRegisteredApi.md
+docs/DatabasesStreamingApi.md
 docs/DatabasesSubdomainsApi.md
 docs/DatabasesThreatFeedApi.md
 docs/DatabasesWHOISApi.md
@@ -40,6 +42,7 @@ docs/DateRangeStatus.md
 docs/DgaFeatures.md
 docs/DgaScore.md
 docs/DnsBulkRequest.md
+docs/DnsEntryV22.md
 docs/DnsRecord.md
 docs/DnsResponse.md
 docs/DomainAvailabilityApi.md
@@ -57,6 +60,7 @@ docs/GeoNetwork.md
 docs/GeolocationApi.md
 docs/GeolocationResponse.md
 docs/HistoricalDnsResponse.md
+docs/HistoricalDnsResponseV22.md
 docs/IPReputationApi.md
 docs/IPWHOISApi.md
 docs/InetNum.md
@@ -79,6 +83,8 @@ docs/ReputationSignal.md
 docs/ReputationSignals.md
 docs/ResellerContact.md
 docs/ReverseDnsResponse.md
+docs/ReverseDnsResponseV22.md
+docs/ReverseDnsResponseV23.md
 docs/ReverseWhoisResponse.md
 docs/RiskCategory.md
 docs/Route.md
@@ -107,6 +113,8 @@ docs/SubdomainsResponse.md
 docs/ThreatFeedStatus.md
 docs/ThreatSource.md
 docs/TrustSignals.md
+docs/TyposquatSubdomain.md
+docs/TyposquatSubdomainsResponse.md
 docs/TyposquattingApi.md
 docs/TyposquattingDomain.md
 docs/TyposquattingResponse.md
@@ -133,6 +141,7 @@ src/api/DatabasesIPGeolocationApi.js
 src/api/DatabasesIPSecurityApi.js
 src/api/DatabasesIPWHOISApi.js
 src/api/DatabasesNewlyRegisteredApi.js
+src/api/DatabasesStreamingApi.js
 src/api/DatabasesSubdomainsApi.js
 src/api/DatabasesThreatFeedApi.js
 src/api/DatabasesWHOISApi.js
@@ -157,6 +166,7 @@ src/model/BulkDnsResponse.js
 src/model/BulkDomainAvailabilityRequest.js
 src/model/BulkDomainAvailabilityResponse.js
 src/model/BulkGeolocationRequest.js
+src/model/BulkIpReputationV2Request.js
 src/model/BulkWhoisItem.js
 src/model/BulkWhoisRequest.js
 src/model/BulkWhoisResponse.js
@@ -170,6 +180,7 @@ src/model/DateRangeStatus.js
 src/model/DgaFeatures.js
 src/model/DgaScore.js
 src/model/DnsBulkRequest.js
+src/model/DnsEntryV22.js
 src/model/DnsRecord.js
 src/model/DnsResponse.js
 src/model/DomainAvailabilityItem.js
@@ -184,6 +195,7 @@ src/model/GeoCompany.js
 src/model/GeoNetwork.js
 src/model/GeolocationResponse.js
 src/model/HistoricalDnsResponse.js
+src/model/HistoricalDnsResponseV22.js
 src/model/InetNum.js
 src/model/IpLocation.js
 src/model/IpReputationResponse.js
@@ -204,6 +216,8 @@ src/model/ReputationSignal.js
 src/model/ReputationSignals.js
 src/model/ResellerContact.js
 src/model/ReverseDnsResponse.js
+src/model/ReverseDnsResponseV22.js
+src/model/ReverseDnsResponseV23.js
 src/model/ReverseWhoisResponse.js
 src/model/RiskCategory.js
 src/model/Route.js
@@ -229,6 +243,8 @@ src/model/SubdomainsResponse.js
 src/model/ThreatFeedStatus.js
 src/model/ThreatSource.js
 src/model/TrustSignals.js
+src/model/TyposquatSubdomain.js
+src/model/TyposquatSubdomainsResponse.js
 src/model/TyposquattingDomain.js
 src/model/TyposquattingResponse.js
 src/model/UpdateFrequencies.js
@@ -249,6 +265,7 @@ test/api/DatabasesIPGeolocationApi.spec.js
 test/api/DatabasesIPSecurityApi.spec.js
 test/api/DatabasesIPWHOISApi.spec.js
 test/api/DatabasesNewlyRegisteredApi.spec.js
+test/api/DatabasesStreamingApi.spec.js
 test/api/DatabasesSubdomainsApi.spec.js
 test/api/DatabasesThreatFeedApi.spec.js
 test/api/DatabasesWHOISApi.spec.js
@@ -272,6 +289,7 @@ test/model/BulkDnsResponse.spec.js
 test/model/BulkDomainAvailabilityRequest.spec.js
 test/model/BulkDomainAvailabilityResponse.spec.js
 test/model/BulkGeolocationRequest.spec.js
+test/model/BulkIpReputationV2Request.spec.js
 test/model/BulkWhoisItem.spec.js
 test/model/BulkWhoisRequest.spec.js
 test/model/BulkWhoisResponse.spec.js
@@ -285,6 +303,7 @@ test/model/DateRangeStatus.spec.js
 test/model/DgaFeatures.spec.js
 test/model/DgaScore.spec.js
 test/model/DnsBulkRequest.spec.js
+test/model/DnsEntryV22.spec.js
 test/model/DnsRecord.spec.js
 test/model/DnsResponse.spec.js
 test/model/DomainAvailabilityItem.spec.js
@@ -299,6 +318,7 @@ test/model/GeoCompany.spec.js
 test/model/GeoNetwork.spec.js
 test/model/GeolocationResponse.spec.js
 test/model/HistoricalDnsResponse.spec.js
+test/model/HistoricalDnsResponseV22.spec.js
 test/model/InetNum.spec.js
 test/model/IpLocation.spec.js
 test/model/IpReputationResponse.spec.js
@@ -319,6 +339,8 @@ test/model/ReputationSignal.spec.js
 test/model/ReputationSignals.spec.js
 test/model/ResellerContact.spec.js
 test/model/ReverseDnsResponse.spec.js
+test/model/ReverseDnsResponseV22.spec.js
+test/model/ReverseDnsResponseV23.spec.js
 test/model/ReverseWhoisResponse.spec.js
 test/model/RiskCategory.spec.js
 test/model/Route.spec.js
@@ -344,6 +366,8 @@ test/model/SubdomainsResponse.spec.js
 test/model/ThreatFeedStatus.spec.js
 test/model/ThreatSource.spec.js
 test/model/TrustSignals.spec.js
+test/model/TyposquatSubdomain.spec.js
+test/model/TyposquatSubdomainsResponse.spec.js
 test/model/TyposquattingDomain.spec.js
 test/model/TyposquattingResponse.spec.js
 test/model/UpdateFrequencies.spec.js

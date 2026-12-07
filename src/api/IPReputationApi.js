@@ -14,13 +14,14 @@
 
 import ApiClient from "../ApiClient";
 import BulkGeolocationRequest from '../model/BulkGeolocationRequest';
+import BulkIpReputationV2Request from '../model/BulkIpReputationV2Request';
 import ErrorResponse from '../model/ErrorResponse';
 import IpReputationResponse from '../model/IpReputationResponse';
 
 /**
 * IPReputation service.
 * @module api/IPReputationApi
-* @version 0.25.1
+* @version 0.26.0
 */
 export default class IPReputationApi {
 
@@ -85,6 +86,53 @@ export default class IPReputationApi {
 
 
     /**
+     * Bulk IP Reputation (v2.0)
+     * Up to 100 IPs, returning the same entry as GET /v2.0/security for each one. An invalid IP returns an error object for that entry only; the rest are still returned. 1 credit per IP.
+     * @param {module:model/BulkIpReputationV2Request} bulkIpReputationV2Request 
+     * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing data of type {@link Array.<module:model/IpReputationResponse>} and HTTP response
+     */
+    bulkIpReputationV2WithHttpInfo(bulkIpReputationV2Request) {
+      let postBody = bulkIpReputationV2Request;
+      // verify the required parameter 'bulkIpReputationV2Request' is set
+      if (bulkIpReputationV2Request === undefined || bulkIpReputationV2Request === null) {
+        throw new Error("Missing the required parameter 'bulkIpReputationV2Request' when calling bulkIpReputationV2");
+      }
+
+      let pathParams = {
+      };
+      let queryParams = {
+      };
+      let headerParams = {
+      };
+      let formParams = {
+      };
+
+      let authNames = ['ApiKeyAuth'];
+      let contentTypes = ['application/json'];
+      let accepts = ['application/json'];
+      let returnType = [IpReputationResponse];
+      return this.apiClient.callApi(
+        '/v2.0/security', 'POST',
+        pathParams, queryParams, headerParams, formParams, postBody,
+        authNames, contentTypes, accepts, returnType, null
+      );
+    }
+
+    /**
+     * Bulk IP Reputation (v2.0)
+     * Up to 100 IPs, returning the same entry as GET /v2.0/security for each one. An invalid IP returns an error object for that entry only; the rest are still returned. 1 credit per IP.
+     * @param {module:model/BulkIpReputationV2Request} bulkIpReputationV2Request 
+     * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with data of type {@link Array.<module:model/IpReputationResponse>}
+     */
+    bulkIpReputationV2(bulkIpReputationV2Request) {
+      return this.bulkIpReputationV2WithHttpInfo(bulkIpReputationV2Request)
+        .then(function(response_and_data) {
+          return response_and_data.data;
+        });
+    }
+
+
+    /**
      * IP Reputation Lookup
      * Threat intel for IP: VPN, proxy, Tor, bots. 1 credit.
      * @param {String} ip 
@@ -126,6 +174,54 @@ export default class IPReputationApi {
      */
     ipReputation(ip) {
       return this.ipReputationWithHttpInfo(ip)
+        .then(function(response_and_data) {
+          return response_and_data.data;
+        });
+    }
+
+
+    /**
+     * IP Reputation Lookup (v2.0)
+     * Same lookup as /v1.0/security on a restructured response. The ASN block moves to the top level as asn, network gains the announced route prefix with the anycast and CDN flags, and the security block uses the newer field names with the added VPN, relay, residential proxy, bot and corporate gateway signals. Note that asn_name, allocation_status, num_of_ipv4_routes, num_of_ipv6_routes and network.company are only in v1.0. 1 credit.
+     * @param {String} ip IP address to look up.
+     * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing data of type {@link module:model/IpReputationResponse} and HTTP response
+     */
+    ipReputationV2WithHttpInfo(ip) {
+      let postBody = null;
+      // verify the required parameter 'ip' is set
+      if (ip === undefined || ip === null) {
+        throw new Error("Missing the required parameter 'ip' when calling ipReputationV2");
+      }
+
+      let pathParams = {
+      };
+      let queryParams = {
+        'ip': ip
+      };
+      let headerParams = {
+      };
+      let formParams = {
+      };
+
+      let authNames = ['ApiKeyAuth'];
+      let contentTypes = [];
+      let accepts = ['application/json'];
+      let returnType = IpReputationResponse;
+      return this.apiClient.callApi(
+        '/v2.0/security', 'GET',
+        pathParams, queryParams, headerParams, formParams, postBody,
+        authNames, contentTypes, accepts, returnType, null
+      );
+    }
+
+    /**
+     * IP Reputation Lookup (v2.0)
+     * Same lookup as /v1.0/security on a restructured response. The ASN block moves to the top level as asn, network gains the announced route prefix with the anycast and CDN flags, and the security block uses the newer field names with the added VPN, relay, residential proxy, bot and corporate gateway signals. Note that asn_name, allocation_status, num_of_ipv4_routes, num_of_ipv6_routes and network.company are only in v1.0. 1 credit.
+     * @param {String} ip IP address to look up.
+     * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with data of type {@link module:model/IpReputationResponse}
+     */
+    ipReputationV2(ip) {
+      return this.ipReputationV2WithHttpInfo(ip)
         .then(function(response_and_data) {
           return response_and_data.data;
         });

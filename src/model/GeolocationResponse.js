@@ -20,7 +20,7 @@ import IpLocation from './IpLocation';
 /**
  * The GeolocationResponse model module.
  * @module model/GeolocationResponse
- * @version 0.25.1
+ * @version 0.26.0
  */
 class GeolocationResponse {
     /**

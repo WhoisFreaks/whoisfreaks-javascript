@@ -21,7 +21,7 @@ import ResellerContact from './ResellerContact';
 /**
  * The BulkWhoisItem model module.
  * @module model/BulkWhoisItem
- * @version 0.25.1
+ * @version 0.26.0
  */
 class BulkWhoisItem {
     /**

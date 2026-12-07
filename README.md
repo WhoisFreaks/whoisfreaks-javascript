@@ -156,7 +156,7 @@ Find every domain registered with a keyword, such as a company name or registran
 
 ```javascript
 async function main() {
-  const matches = await new WhoisFreaks.WHOISApi().whoisReverse('whoisfreaks', { page: 1 });
+  const matches = await new WhoisFreaks.WHOISApi().whoisReverse({ keyword: 'whoisfreaks', page: 1 });
 }
 
 main();
@@ -291,6 +291,23 @@ async function main() {
 
 main();
 ```
+
+In Node.js, `stream()` resolves with the response body as a readable stream instead, so large files never sit in memory:
+
+```javascript
+const fs = require('fs');
+const { pipeline } = require('stream/promises');
+
+async function main() {
+  const client = WhoisFreaks.ApiClient.instance;
+  const body = await client.stream(() => new WhoisFreaks.DatabasesWHOISApi().dbWhoisDaily());
+  await pipeline(body, fs.createWriteStream('whois-daily.csv'));
+}
+
+main();
+```
+
+Call the API method directly inside `stream()`. API errors reject the same way as a normal call.
 
 ## Requirements
 

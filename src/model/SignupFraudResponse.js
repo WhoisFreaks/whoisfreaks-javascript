@@ -20,7 +20,7 @@ import SignupFraudReason from './SignupFraudReason';
 /**
  * The SignupFraudResponse model module.
  * @module model/SignupFraudResponse
- * @version 0.25.1
+ * @version 0.26.0
  */
 class SignupFraudResponse {
     /**

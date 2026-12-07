@@ -7,7 +7,7 @@ Method | HTTP request | Description
 [**bulkWhois**](WHOISApi.md#bulkWhois) | **POST** /v2.0/bulkwhois/live | Bulk WHOIS Lookup
 [**whoisHistory**](WHOISApi.md#whoisHistory) | **GET** /v2.0/whois/history | Historical WHOIS records for a domain
 [**whoisLive**](WHOISApi.md#whoisLive) | **GET** /v2.0/whois/live | Live WHOIS Lookup
-[**whoisReverse**](WHOISApi.md#whoisReverse) | **GET** /v2.0/whois/reverse | Reverse WHOIS lookup by keyword
+[**whoisReverse**](WHOISApi.md#whoisReverse) | **GET** /v2.0/whois/reverse | Reverse WHOIS lookup by keyword, email, owner or company
 
 
 
@@ -175,9 +175,11 @@ Name | Type | Description  | Notes
 
 ## whoisReverse
 
-> ReverseWhoisResponse whoisReverse(keyword, opts)
+> ReverseWhoisResponse whoisReverse(opts)
 
-Reverse WHOIS lookup by keyword
+Reverse WHOIS lookup by keyword, email, owner or company
+
+Find every domain whose WHOIS record carries a keyword, email, owner name or company. Pass exactly one of keyword, email, owner or company. Results are paginated 100 domains per page.
 
 ### Example
 
@@ -191,12 +193,17 @@ ApiKeyAuth.apiKey = 'YOUR API KEY';
 //ApiKeyAuth.apiKeyPrefix = 'Token';
 
 let apiInstance = new WhoisFreaks.WHOISApi();
-let keyword = "whoisfreaks"; // String | Keyword to search across WHOIS records
 let opts = {
+  'keyword': "whoisfreaks", // String | Domain keyword to search for. Matches every domain that contains it unless exact is true.
   'page': 1, // Number | Page number
-  'format': "format_example" // String | 
+  'format': "format_example", // String | 
+  'email': "email_example", // String | Email address in the WHOIS record, matched exactly or as a regex.
+  'owner': "owner_example", // String | Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true.
+  'company': "company_example", // String | Company name in the WHOIS record. Matched as a phrase unless exact is true.
+  'mode': "'default'", // String | default returns each full WHOIS record. mini returns only num, domain_name, create_date, update_date, expiry_date and the registrant's name, email and company_name.
+  'exact': false // Boolean | Set true to match keyword, owner or company exactly. Defaults to false.
 };
-apiInstance.whoisReverse(keyword, opts).then((data) => {
+apiInstance.whoisReverse(opts).then((data) => {
   console.log('API called successfully. Returned data: ' + data);
 }, (error) => {
   console.error(error);
@@ -209,9 +216,14 @@ apiInstance.whoisReverse(keyword, opts).then((data) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **keyword** | **String**| Keyword to search across WHOIS records | 
+ **keyword** | **String**| Domain keyword to search for. Matches every domain that contains it unless exact is true. | [optional] 
  **page** | **Number**| Page number | [optional] 
  **format** | **String**|  | [optional] 
+ **email** | **String**| Email address in the WHOIS record, matched exactly or as a regex. | [optional] 
+ **owner** | **String**| Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. | [optional] 
+ **company** | **String**| Company name in the WHOIS record. Matched as a phrase unless exact is true. | [optional] 
+ **mode** | **String**| default returns each full WHOIS record. mini returns only num, domain_name, create_date, update_date, expiry_date and the registrant&#39;s name, email and company_name. | [optional] [default to &#39;default&#39;]
+ **exact** | **Boolean**| Set true to match keyword, owner or company exactly. Defaults to false. | [optional] [default to false]
 
 ### Return type
 

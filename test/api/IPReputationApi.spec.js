@@ -58,10 +58,30 @@
         done();
       });
     });
+    describe('bulkIpReputationV2', function() {
+      it('should call bulkIpReputationV2 successfully', function(done) {
+        //uncomment below and update the code to test bulkIpReputationV2
+        //instance.bulkIpReputationV2(function(error) {
+        //  if (error) throw error;
+        //expect().to.be();
+        //});
+        done();
+      });
+    });
     describe('ipReputation', function() {
       it('should call ipReputation successfully', function(done) {
         //uncomment below and update the code to test ipReputation
         //instance.ipReputation(function(error) {
+        //  if (error) throw error;
+        //expect().to.be();
+        //});
+        done();
+      });
+    });
+    describe('ipReputationV2', function() {
+      it('should call ipReputationV2 successfully', function(done) {
+        //uncomment below and update the code to test ipReputationV2
+        //instance.ipReputationV2(function(error) {
         //  if (error) throw error;
         //expect().to.be();
         //});

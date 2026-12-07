@@ -18,7 +18,7 @@ import ErrorResponse from '../model/ErrorResponse';
 /**
 * DatabasesThreatFeed service.
 * @module api/DatabasesThreatFeedApi
-* @version 0.25.1
+* @version 0.26.0
 */
 export default class DatabasesThreatFeedApi {
 
