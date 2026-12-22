@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The ThreatSource model module.
  * @module model/ThreatSource
- * @version 0.28.0
+ * @version 0.29.0
  */
 class ThreatSource {
     /**

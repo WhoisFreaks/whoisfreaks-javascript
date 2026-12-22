@@ -16,12 +16,12 @@ import ApiClient from '../ApiClient';
 /**
  * The BulkDomainAvailabilityRequest model module.
  * @module model/BulkDomainAvailabilityRequest
- * @version 0.28.0
+ * @version 0.29.0
  */
 class BulkDomainAvailabilityRequest {
     /**
      * Constructs a new <code>BulkDomainAvailabilityRequest</code>.
-     * Request body for POST /v2.0/domain/availability. Use domainNames OR tld.
+     * Request body for POST /v2.0 and /v3.0/domain/availability. Use domainNames OR tld.
      * @alias module:model/BulkDomainAvailabilityRequest
      * @extends Object
      */

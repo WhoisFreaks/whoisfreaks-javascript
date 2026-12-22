@@ -14,6 +14,7 @@ docs/AsnWhoisResponse.md
 docs/BulkDnsResponse.md
 docs/BulkDomainAvailabilityRequest.md
 docs/BulkDomainAvailabilityResponse.md
+docs/BulkDomainAvailabilityResponseV3.md
 docs/BulkGeolocationRequest.md
 docs/BulkIpReputationV2Request.md
 docs/BulkWhoisItem.md
@@ -48,7 +49,9 @@ docs/DnsRecord.md
 docs/DnsResponse.md
 docs/DomainAvailabilityApi.md
 docs/DomainAvailabilityItem.md
+docs/DomainAvailabilityItemV3.md
 docs/DomainAvailabilityResponse.md
+docs/DomainAvailabilityResponseV3.md
 docs/DomainReputationApi.md
 docs/DomainReputationInput.md
 docs/DomainReputationResponse.md
@@ -173,6 +176,7 @@ src/model/AsnWhoisResponse.js
 src/model/BulkDnsResponse.js
 src/model/BulkDomainAvailabilityRequest.js
 src/model/BulkDomainAvailabilityResponse.js
+src/model/BulkDomainAvailabilityResponseV3.js
 src/model/BulkGeolocationRequest.js
 src/model/BulkIpReputationV2Request.js
 src/model/BulkWhoisItem.js
@@ -193,7 +197,9 @@ src/model/DnsEntryV22.js
 src/model/DnsRecord.js
 src/model/DnsResponse.js
 src/model/DomainAvailabilityItem.js
+src/model/DomainAvailabilityItemV3.js
 src/model/DomainAvailabilityResponse.js
+src/model/DomainAvailabilityResponseV3.js
 src/model/DomainReputationInput.js
 src/model/DomainReputationResponse.js
 src/model/EligibilityInfo.js
@@ -304,6 +310,7 @@ test/model/AsnWhoisResponse.spec.js
 test/model/BulkDnsResponse.spec.js
 test/model/BulkDomainAvailabilityRequest.spec.js
 test/model/BulkDomainAvailabilityResponse.spec.js
+test/model/BulkDomainAvailabilityResponseV3.spec.js
 test/model/BulkGeolocationRequest.spec.js
 test/model/BulkIpReputationV2Request.spec.js
 test/model/BulkWhoisItem.spec.js
@@ -324,7 +331,9 @@ test/model/DnsEntryV22.spec.js
 test/model/DnsRecord.spec.js
 test/model/DnsResponse.spec.js
 test/model/DomainAvailabilityItem.spec.js
+test/model/DomainAvailabilityItemV3.spec.js
 test/model/DomainAvailabilityResponse.spec.js
+test/model/DomainAvailabilityResponseV3.spec.js
 test/model/DomainReputationInput.spec.js
 test/model/DomainReputationResponse.spec.js
 test/model/EligibilityInfo.spec.js

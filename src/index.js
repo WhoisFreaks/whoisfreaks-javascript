@@ -22,6 +22,7 @@ import AsnWhoisResponse from './model/AsnWhoisResponse';
 import BulkDnsResponse from './model/BulkDnsResponse';
 import BulkDomainAvailabilityRequest from './model/BulkDomainAvailabilityRequest';
 import BulkDomainAvailabilityResponse from './model/BulkDomainAvailabilityResponse';
+import BulkDomainAvailabilityResponseV3 from './model/BulkDomainAvailabilityResponseV3';
 import BulkGeolocationRequest from './model/BulkGeolocationRequest';
 import BulkIpReputationV2Request from './model/BulkIpReputationV2Request';
 import BulkWhoisItem from './model/BulkWhoisItem';
@@ -42,7 +43,9 @@ import DnsEntryV22 from './model/DnsEntryV22';
 import DnsRecord from './model/DnsRecord';
 import DnsResponse from './model/DnsResponse';
 import DomainAvailabilityItem from './model/DomainAvailabilityItem';
+import DomainAvailabilityItemV3 from './model/DomainAvailabilityItemV3';
 import DomainAvailabilityResponse from './model/DomainAvailabilityResponse';
+import DomainAvailabilityResponseV3 from './model/DomainAvailabilityResponseV3';
 import DomainReputationInput from './model/DomainReputationInput';
 import DomainReputationResponse from './model/DomainReputationResponse';
 import EligibilityInfo from './model/EligibilityInfo';
@@ -175,7 +178,7 @@ import WHOISApi from './api/WHOISApi';
 * </pre>
 * </p>
 * @module index
-* @version 0.28.0
+* @version 0.29.0
 */
 export {
     /**
@@ -237,6 +240,12 @@ export {
      * @property {module:model/BulkDomainAvailabilityResponse}
      */
     BulkDomainAvailabilityResponse,
+
+    /**
+     * The BulkDomainAvailabilityResponseV3 model constructor.
+     * @property {module:model/BulkDomainAvailabilityResponseV3}
+     */
+    BulkDomainAvailabilityResponseV3,
 
     /**
      * The BulkGeolocationRequest model constructor.
@@ -359,10 +368,22 @@ export {
     DomainAvailabilityItem,
 
     /**
+     * The DomainAvailabilityItemV3 model constructor.
+     * @property {module:model/DomainAvailabilityItemV3}
+     */
+    DomainAvailabilityItemV3,
+
+    /**
      * The DomainAvailabilityResponse model constructor.
      * @property {module:model/DomainAvailabilityResponse}
      */
     DomainAvailabilityResponse,
+
+    /**
+     * The DomainAvailabilityResponseV3 model constructor.
+     * @property {module:model/DomainAvailabilityResponseV3}
+     */
+    DomainAvailabilityResponseV3,
 
     /**
      * The DomainReputationInput model constructor.

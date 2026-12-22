@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The DateRangeStatus model module.
  * @module model/DateRangeStatus
- * @version 0.28.0
+ * @version 0.29.0
  */
 class DateRangeStatus {
     /**

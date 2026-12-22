@@ -20,7 +20,7 @@ import SslResponseV2 from '../model/SslResponseV2';
 /**
 * SSL service.
 * @module api/SSLApi
-* @version 0.28.0
+* @version 0.29.0
 */
 export default class SSLApi {
 

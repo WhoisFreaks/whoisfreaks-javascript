@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The Irt model module.
  * @module model/Irt
- * @version 0.28.0
+ * @version 0.29.0
  */
 class Irt {
     /**

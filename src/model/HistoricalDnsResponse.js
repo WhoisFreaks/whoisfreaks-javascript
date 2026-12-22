@@ -17,7 +17,7 @@ import DnsResponse from './DnsResponse';
 /**
  * The HistoricalDnsResponse model module.
  * @module model/HistoricalDnsResponse
- * @version 0.28.0
+ * @version 0.29.0
  */
 class HistoricalDnsResponse {
     /**

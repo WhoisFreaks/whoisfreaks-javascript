@@ -58,10 +58,30 @@
         done();
       });
     });
+    describe('bulkDomainAvailabilityV3', function() {
+      it('should call bulkDomainAvailabilityV3 successfully', function(done) {
+        //uncomment below and update the code to test bulkDomainAvailabilityV3
+        //instance.bulkDomainAvailabilityV3(function(error) {
+        //  if (error) throw error;
+        //expect().to.be();
+        //});
+        done();
+      });
+    });
     describe('domainAvailabilityV2', function() {
       it('should call domainAvailabilityV2 successfully', function(done) {
         //uncomment below and update the code to test domainAvailabilityV2
         //instance.domainAvailabilityV2(function(error) {
+        //  if (error) throw error;
+        //expect().to.be();
+        //});
+        done();
+      });
+    });
+    describe('domainAvailabilityV3', function() {
+      it('should call domainAvailabilityV3 successfully', function(done) {
+        //uncomment below and update the code to test domainAvailabilityV3
+        //instance.domainAvailabilityV3(function(error) {
         //  if (error) throw error;
         //expect().to.be();
         //});

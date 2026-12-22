@@ -15,13 +15,15 @@
 import ApiClient from "../ApiClient";
 import BulkDomainAvailabilityRequest from '../model/BulkDomainAvailabilityRequest';
 import BulkDomainAvailabilityResponse from '../model/BulkDomainAvailabilityResponse';
+import BulkDomainAvailabilityResponseV3 from '../model/BulkDomainAvailabilityResponseV3';
 import DomainAvailabilityResponse from '../model/DomainAvailabilityResponse';
+import DomainAvailabilityResponseV3 from '../model/DomainAvailabilityResponseV3';
 import ErrorResponse from '../model/ErrorResponse';
 
 /**
 * DomainAvailability service.
 * @module api/DomainAvailabilityApi
-* @version 0.28.0
+* @version 0.29.0
 */
 export default class DomainAvailabilityApi {
 
@@ -95,6 +97,62 @@ export default class DomainAvailabilityApi {
 
 
     /**
+     * Bulk Domain Availability Check with Lifecycle Stage (v3.0)
+     * Two bulk modes. Mode 1: POST domainNames array. Mode 2: POST tld array plus domain query param. Max 100 domains per request. Same request as v2.0; each UNAVAILABLE domain also returns lifecycle_stage, expiry_date and domain_status. 1 credit per domain checked.
+     * @param {module:model/BulkDomainAvailabilityRequest} bulkDomainAvailabilityRequest 
+     * @param {Object} opts Optional parameters
+     * @param {String} [domain] Required for TLD-mode bulk check (base domain).
+     * @param {module:model/String} [format = 'json')] 
+     * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing data of type {@link module:model/BulkDomainAvailabilityResponseV3} and HTTP response
+     */
+    bulkDomainAvailabilityV3WithHttpInfo(bulkDomainAvailabilityRequest, opts) {
+      opts = opts || {};
+      let postBody = bulkDomainAvailabilityRequest;
+      // verify the required parameter 'bulkDomainAvailabilityRequest' is set
+      if (bulkDomainAvailabilityRequest === undefined || bulkDomainAvailabilityRequest === null) {
+        throw new Error("Missing the required parameter 'bulkDomainAvailabilityRequest' when calling bulkDomainAvailabilityV3");
+      }
+
+      let pathParams = {
+      };
+      let queryParams = {
+        'domain': opts['domain'],
+        'format': opts['format']
+      };
+      let headerParams = {
+      };
+      let formParams = {
+      };
+
+      let authNames = ['ApiKeyAuth'];
+      let contentTypes = ['application/json'];
+      let accepts = ['application/json'];
+      let returnType = BulkDomainAvailabilityResponseV3;
+      return this.apiClient.callApi(
+        '/v3.0/domain/availability', 'POST',
+        pathParams, queryParams, headerParams, formParams, postBody,
+        authNames, contentTypes, accepts, returnType, null
+      );
+    }
+
+    /**
+     * Bulk Domain Availability Check with Lifecycle Stage (v3.0)
+     * Two bulk modes. Mode 1: POST domainNames array. Mode 2: POST tld array plus domain query param. Max 100 domains per request. Same request as v2.0; each UNAVAILABLE domain also returns lifecycle_stage, expiry_date and domain_status. 1 credit per domain checked.
+     * @param {module:model/BulkDomainAvailabilityRequest} bulkDomainAvailabilityRequest 
+     * @param {Object} opts Optional parameters
+     * @param {String} opts.domain Required for TLD-mode bulk check (base domain).
+     * @param {module:model/String} opts.format  (default to 'json')
+     * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with data of type {@link module:model/BulkDomainAvailabilityResponseV3}
+     */
+    bulkDomainAvailabilityV3(bulkDomainAvailabilityRequest, opts) {
+      return this.bulkDomainAvailabilityV3WithHttpInfo(bulkDomainAvailabilityRequest, opts)
+        .then(function(response_and_data) {
+          return response_and_data.data;
+        });
+    }
+
+
+    /**
      * Domain Availability Check with Suggestions
      * Check availability of a single domain and optionally get suggestions across multiple TLDs. 1 credit per domain checked. sug=false checks only the queried domain; sug=true returns up to `count` (max 100) TLD suggestions.
      * @param {String} domain The domain name to check
@@ -148,6 +206,66 @@ export default class DomainAvailabilityApi {
      */
     domainAvailabilityV2(domain, opts) {
       return this.domainAvailabilityV2WithHttpInfo(domain, opts)
+        .then(function(response_and_data) {
+          return response_and_data.data;
+        });
+    }
+
+
+    /**
+     * Domain Availability Check with Lifecycle Stage (v3.0)
+     * Check availability of a single domain and optionally get suggestions across multiple TLDs. Same request as v2.0; for each UNAVAILABLE domain v3.0 also returns lifecycle_stage, expiry_date and domain_status from the live WHOIS lookup, at the same credit cost. 1 credit per domain checked. sug=false checks only the queried domain; sug=true returns up to `count` (max 100) TLD suggestions.
+     * @param {String} domain The domain name to check
+     * @param {Object} opts Optional parameters
+     * @param {Boolean} [sug = false)] Whether to return TLD suggestions alongside the queried domain.
+     * @param {Number} [count = 5)] Number of TLD suggestions to return when sug=true, from 5 to 100. A value below 5 is treated as 5.
+     * @param {module:model/String} [format = 'json')] 
+     * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing data of type {@link module:model/DomainAvailabilityResponseV3} and HTTP response
+     */
+    domainAvailabilityV3WithHttpInfo(domain, opts) {
+      opts = opts || {};
+      let postBody = null;
+      // verify the required parameter 'domain' is set
+      if (domain === undefined || domain === null) {
+        throw new Error("Missing the required parameter 'domain' when calling domainAvailabilityV3");
+      }
+
+      let pathParams = {
+      };
+      let queryParams = {
+        'domain': domain,
+        'sug': opts['sug'],
+        'count': opts['count'],
+        'format': opts['format']
+      };
+      let headerParams = {
+      };
+      let formParams = {
+      };
+
+      let authNames = ['ApiKeyAuth'];
+      let contentTypes = [];
+      let accepts = ['application/json'];
+      let returnType = DomainAvailabilityResponseV3;
+      return this.apiClient.callApi(
+        '/v3.0/domain/availability', 'GET',
+        pathParams, queryParams, headerParams, formParams, postBody,
+        authNames, contentTypes, accepts, returnType, null
+      );
+    }
+
+    /**
+     * Domain Availability Check with Lifecycle Stage (v3.0)
+     * Check availability of a single domain and optionally get suggestions across multiple TLDs. Same request as v2.0; for each UNAVAILABLE domain v3.0 also returns lifecycle_stage, expiry_date and domain_status from the live WHOIS lookup, at the same credit cost. 1 credit per domain checked. sug=false checks only the queried domain; sug=true returns up to `count` (max 100) TLD suggestions.
+     * @param {String} domain The domain name to check
+     * @param {Object} opts Optional parameters
+     * @param {Boolean} opts.sug Whether to return TLD suggestions alongside the queried domain. (default to false)
+     * @param {Number} opts.count Number of TLD suggestions to return when sug=true, from 5 to 100. A value below 5 is treated as 5. (default to 5)
+     * @param {module:model/String} opts.format  (default to 'json')
+     * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with data of type {@link module:model/DomainAvailabilityResponseV3}
+     */
+    domainAvailabilityV3(domain, opts) {
+      return this.domainAvailabilityV3WithHttpInfo(domain, opts)
         .then(function(response_and_data) {
           return response_and_data.data;
         });

@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The TyposquattingDomain model module.
  * @module model/TyposquattingDomain
- * @version 0.28.0
+ * @version 0.29.0
  */
 class TyposquattingDomain {
     /**
