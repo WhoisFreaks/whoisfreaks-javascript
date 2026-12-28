@@ -40,7 +40,9 @@ import DgaFeatures from './model/DgaFeatures';
 import DgaScore from './model/DgaScore';
 import DnsBulkRequest from './model/DnsBulkRequest';
 import DnsEntryV22 from './model/DnsEntryV22';
+import DnsEntryV24 from './model/DnsEntryV24';
 import DnsRecord from './model/DnsRecord';
+import DnsRecordV24 from './model/DnsRecordV24';
 import DnsResponse from './model/DnsResponse';
 import DomainAvailabilityItem from './model/DomainAvailabilityItem';
 import DomainAvailabilityItemV3 from './model/DomainAvailabilityItemV3';
@@ -58,6 +60,7 @@ import GeoNetwork from './model/GeoNetwork';
 import GeolocationResponse from './model/GeolocationResponse';
 import HistoricalDnsResponse from './model/HistoricalDnsResponse';
 import HistoricalDnsResponseV22 from './model/HistoricalDnsResponseV22';
+import HistoricalDnsResponseV24 from './model/HistoricalDnsResponseV24';
 import InetNum from './model/InetNum';
 import IpLocation from './model/IpLocation';
 import IpReputationResponse from './model/IpReputationResponse';
@@ -82,6 +85,7 @@ import ResellerContactV3 from './model/ResellerContactV3';
 import ReverseDnsResponse from './model/ReverseDnsResponse';
 import ReverseDnsResponseV22 from './model/ReverseDnsResponseV22';
 import ReverseDnsResponseV23 from './model/ReverseDnsResponseV23';
+import ReverseDnsResponseV24 from './model/ReverseDnsResponseV24';
 import ReverseWhoisCountResponse from './model/ReverseWhoisCountResponse';
 import ReverseWhoisResponse from './model/ReverseWhoisResponse';
 import ReverseWhoisV3Response from './model/ReverseWhoisV3Response';
@@ -178,7 +182,7 @@ import WHOISApi from './api/WHOISApi';
 * </pre>
 * </p>
 * @module index
-* @version 0.30.0
+* @version 0.31.0
 */
 export {
     /**
@@ -350,10 +354,22 @@ export {
     DnsEntryV22,
 
     /**
+     * The DnsEntryV24 model constructor.
+     * @property {module:model/DnsEntryV24}
+     */
+    DnsEntryV24,
+
+    /**
      * The DnsRecord model constructor.
      * @property {module:model/DnsRecord}
      */
     DnsRecord,
+
+    /**
+     * The DnsRecordV24 model constructor.
+     * @property {module:model/DnsRecordV24}
+     */
+    DnsRecordV24,
 
     /**
      * The DnsResponse model constructor.
@@ -456,6 +472,12 @@ export {
      * @property {module:model/HistoricalDnsResponseV22}
      */
     HistoricalDnsResponseV22,
+
+    /**
+     * The HistoricalDnsResponseV24 model constructor.
+     * @property {module:model/HistoricalDnsResponseV24}
+     */
+    HistoricalDnsResponseV24,
 
     /**
      * The InetNum model constructor.
@@ -600,6 +622,12 @@ export {
      * @property {module:model/ReverseDnsResponseV23}
      */
     ReverseDnsResponseV23,
+
+    /**
+     * The ReverseDnsResponseV24 model constructor.
+     * @property {module:model/ReverseDnsResponseV24}
+     */
+    ReverseDnsResponseV24,
 
     /**
      * The ReverseWhoisCountResponse model constructor.

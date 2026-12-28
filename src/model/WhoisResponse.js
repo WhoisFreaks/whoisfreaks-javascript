@@ -21,7 +21,7 @@ import ResellerContact from './ResellerContact';
 /**
  * The WhoisResponse model module.
  * @module model/WhoisResponse
- * @version 0.30.0
+ * @version 0.31.0
  */
 class WhoisResponse {
     /**

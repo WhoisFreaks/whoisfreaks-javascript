@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The AsnPeer model module.
  * @module model/AsnPeer
- * @version 0.30.0
+ * @version 0.31.0
  */
 class AsnPeer {
     /**

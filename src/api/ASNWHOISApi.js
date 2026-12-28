@@ -19,7 +19,7 @@ import ErrorResponse from '../model/ErrorResponse';
 /**
 * ASNWHOIS service.
 * @module api/ASNWHOISApi
-* @version 0.30.0
+* @version 0.31.0
 */
 export default class ASNWHOISApi {
 

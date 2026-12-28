@@ -18,7 +18,7 @@ import ReputationSignals from './ReputationSignals';
 /**
  * The TrustSignals model module.
  * @module model/TrustSignals
- * @version 0.30.0
+ * @version 0.31.0
  */
 class TrustSignals {
     /**

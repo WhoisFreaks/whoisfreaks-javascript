@@ -19,14 +19,16 @@ import DnsResponse from '../model/DnsResponse';
 import ErrorResponse from '../model/ErrorResponse';
 import HistoricalDnsResponse from '../model/HistoricalDnsResponse';
 import HistoricalDnsResponseV22 from '../model/HistoricalDnsResponseV22';
+import HistoricalDnsResponseV24 from '../model/HistoricalDnsResponseV24';
 import ReverseDnsResponse from '../model/ReverseDnsResponse';
 import ReverseDnsResponseV22 from '../model/ReverseDnsResponseV22';
 import ReverseDnsResponseV23 from '../model/ReverseDnsResponseV23';
+import ReverseDnsResponseV24 from '../model/ReverseDnsResponseV24';
 
 /**
 * DNS service.
 * @module api/DNSApi
-* @version 0.30.0
+* @version 0.31.0
 */
 export default class DNSApi {
 
@@ -50,6 +52,8 @@ export default class DNSApi {
      * @param {module:model/DnsBulkRequest} dnsBulkRequest 
      * @param {Object} opts Optional parameters
      * @param {module:model/String} [format = 'json')] 
+     * @param {Number} [cnameDepth = 0)] How many CNAME links to follow before returning the records they point at, from 0 (the default) to 15. Any other value is refused with 400. Even at 0, a normal lookup also returns the addresses at the end of an alias chain. Set isAuthoritative=true to leave them out. Note the spelling: the single lookup endpoint names this cnameDepth.
+     * @param {Boolean} [isAuthoritative = false)] Set true to read the records from each zone's own nameservers instead of a recursive resolver, so every TTL is the zone's full value rather than what is left of a cached copy. A name that is an alias into another zone then returns its CNAME and no address; pass cname_depth to follow it. Answers read this way are not added to the DNS history database.
      * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing data of type {@link module:model/BulkDnsResponse} and HTTP response
      */
     dnsBulkWithHttpInfo(type, dnsBulkRequest, opts) {
@@ -68,7 +72,9 @@ export default class DNSApi {
       };
       let queryParams = {
         'type': type,
-        'format': opts['format']
+        'format': opts['format'],
+        'cname_depth': opts['cnameDepth'],
+        'isAuthoritative': opts['isAuthoritative']
       };
       let headerParams = {
       };
@@ -93,6 +99,8 @@ export default class DNSApi {
      * @param {module:model/DnsBulkRequest} dnsBulkRequest 
      * @param {Object} opts Optional parameters
      * @param {module:model/String} opts.format  (default to 'json')
+     * @param {Number} opts.cnameDepth How many CNAME links to follow before returning the records they point at, from 0 (the default) to 15. Any other value is refused with 400. Even at 0, a normal lookup also returns the addresses at the end of an alias chain. Set isAuthoritative=true to leave them out. Note the spelling: the single lookup endpoint names this cnameDepth. (default to 0)
+     * @param {Boolean} opts.isAuthoritative Set true to read the records from each zone's own nameservers instead of a recursive resolver, so every TTL is the zone's full value rather than what is left of a cached copy. A name that is an alias into another zone then returns its CNAME and no address; pass cname_depth to follow it. Answers read this way are not added to the DNS history database. (default to false)
      * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with data of type {@link module:model/BulkDnsResponse}
      */
     dnsBulk(type, dnsBulkRequest, opts) {
@@ -171,7 +179,7 @@ export default class DNSApi {
      * Historical DNS Lookup (v2.2)
      * Same records as /v2.0/dns/historical, with two differences. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 2 credits per page (100 records/page).
      * @param {String} domainName Domain to look up.
-     * @param {String} type Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.
+     * @param {String} type all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.
      * @param {Object} opts Optional parameters
      * @param {Number} [page = 1)] Page of results to return. Defaults to 1.
      * @param {module:model/String} [sort] Sort direction. Omit to leave the results unsorted.
@@ -221,7 +229,7 @@ export default class DNSApi {
      * Historical DNS Lookup (v2.2)
      * Same records as /v2.0/dns/historical, with two differences. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 2 credits per page (100 records/page).
      * @param {String} domainName Domain to look up.
-     * @param {String} type Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.
+     * @param {String} type all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.
      * @param {Object} opts Optional parameters
      * @param {Number} opts.page Page of results to return. Defaults to 1. (default to 1)
      * @param {module:model/String} opts.sort Sort direction. Omit to leave the results unsorted.
@@ -241,7 +249,7 @@ export default class DNSApi {
      * Historical DNS Lookup (v2.3)
      * Same response as /v2.2/dns/historical. The difference is in error handling. Up to v2.2 a query that failed or ran past the server time limit still returned HTTP 200 with totalRecords 0, which was indistinguishable from a domain with no history. From v2.3 that case returns HTTP 408 instead. 2 credits per page (100 records/page).
      * @param {String} domainName Domain to look up.
-     * @param {String} type Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.
+     * @param {String} type all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.
      * @param {Object} opts Optional parameters
      * @param {Number} [page = 1)] Page of results to return. Defaults to 1.
      * @param {module:model/String} [sort] Sort direction. Omit to leave the results unsorted.
@@ -291,7 +299,7 @@ export default class DNSApi {
      * Historical DNS Lookup (v2.3)
      * Same response as /v2.2/dns/historical. The difference is in error handling. Up to v2.2 a query that failed or ran past the server time limit still returned HTTP 200 with totalRecords 0, which was indistinguishable from a domain with no history. From v2.3 that case returns HTTP 408 instead. 2 credits per page (100 records/page).
      * @param {String} domainName Domain to look up.
-     * @param {String} type Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.
+     * @param {String} type all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.
      * @param {Object} opts Optional parameters
      * @param {Number} opts.page Page of results to return. Defaults to 1. (default to 1)
      * @param {module:model/String} opts.sort Sort direction. Omit to leave the results unsorted.
@@ -308,13 +316,86 @@ export default class DNSApi {
 
 
     /**
+     * Historical DNS Lookup (v2.4)
+     * Every record carries its own firstSeen and lastSeen. An entry still groups the records last seen on the same day, and its firstSeen is the earliest one among them. Up to v2.3 only the entry had dates, so records that shared a last seen day also shared one firstSeen. A name without history and a page after the last one both return HTTP 404. 2 credits per page (100 records/page).
+     * @param {String} domainName Domain to look up.
+     * @param {String} type all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.
+     * @param {Object} opts Optional parameters
+     * @param {Number} [page = 1)] Page of results to return. Defaults to 1.
+     * @param {module:model/String} [sort] Sort direction. Omit to leave the results unsorted.
+     * @param {module:model/String} [sortBy = 'lastSeen')] Field to sort on. Only applies when sort is given.
+     * @param {module:model/String} [format = 'json')] 
+     * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing data of type {@link module:model/HistoricalDnsResponseV24} and HTTP response
+     */
+    dnsHistoricalV24WithHttpInfo(domainName, type, opts) {
+      opts = opts || {};
+      let postBody = null;
+      // verify the required parameter 'domainName' is set
+      if (domainName === undefined || domainName === null) {
+        throw new Error("Missing the required parameter 'domainName' when calling dnsHistoricalV24");
+      }
+      // verify the required parameter 'type' is set
+      if (type === undefined || type === null) {
+        throw new Error("Missing the required parameter 'type' when calling dnsHistoricalV24");
+      }
+
+      let pathParams = {
+      };
+      let queryParams = {
+        'domainName': domainName,
+        'type': type,
+        'page': opts['page'],
+        'sort': opts['sort'],
+        'sortBy': opts['sortBy'],
+        'format': opts['format']
+      };
+      let headerParams = {
+      };
+      let formParams = {
+      };
+
+      let authNames = ['ApiKeyAuth'];
+      let contentTypes = [];
+      let accepts = ['application/json'];
+      let returnType = HistoricalDnsResponseV24;
+      return this.apiClient.callApi(
+        '/v2.4/dns/historical', 'GET',
+        pathParams, queryParams, headerParams, formParams, postBody,
+        authNames, contentTypes, accepts, returnType, null
+      );
+    }
+
+    /**
+     * Historical DNS Lookup (v2.4)
+     * Every record carries its own firstSeen and lastSeen. An entry still groups the records last seen on the same day, and its firstSeen is the earliest one among them. Up to v2.3 only the entry had dates, so records that shared a last seen day also shared one firstSeen. A name without history and a page after the last one both return HTTP 404. 2 credits per page (100 records/page).
+     * @param {String} domainName Domain to look up.
+     * @param {String} type all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.
+     * @param {Object} opts Optional parameters
+     * @param {Number} opts.page Page of results to return. Defaults to 1. (default to 1)
+     * @param {module:model/String} opts.sort Sort direction. Omit to leave the results unsorted.
+     * @param {module:model/String} opts.sortBy Field to sort on. Only applies when sort is given. (default to 'lastSeen')
+     * @param {module:model/String} opts.format  (default to 'json')
+     * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with data of type {@link module:model/HistoricalDnsResponseV24}
+     */
+    dnsHistoricalV24(domainName, type, opts) {
+      return this.dnsHistoricalV24WithHttpInfo(domainName, type, opts)
+        .then(function(response_and_data) {
+          return response_and_data.data;
+        });
+    }
+
+
+    /**
      * Live DNS Lookup
      * Real-time DNS record lookup. 1 credit per query.
-     * @param {String} type all or comma-separated: A,MX,NS,TXT,SOA,SPF,AAAA,CNAME
+     * @param {String} type all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.
      * @param {Object} opts Optional parameters
      * @param {String} [domainName] 
      * @param {String} [ipAddress] Use for PTR lookups
      * @param {module:model/String} [format = 'json')] 
+     * @param {Number} [cnameDepth = 0)] How many CNAME links to follow before returning the records they point at, from 0 (the default) to 15. Any other value is refused with 400. Even at 0, a normal lookup also returns the addresses at the end of an alias chain. Set relativeRecords=false or isAuthoritative=true to leave them out.
+     * @param {Boolean} [relativeRecords = true)] Keeps the records picked up for other names along the way, such as a CNAME target's own records. Set false to return only the records whose name is the queried domain itself. PTR records are kept either way.
+     * @param {Boolean} [isAuthoritative = false)] Set true to read the records from the zone's own nameservers instead of a recursive resolver, so every TTL is the zone's full value rather than what is left of a cached copy. A name that is an alias into another zone then returns its CNAME and no address, because that is all the zone holds: pass cnameDepth to follow it. Answers read this way are not added to the DNS history database.
      * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing data of type {@link module:model/DnsResponse} and HTTP response
      */
     dnsLiveWithHttpInfo(type, opts) {
@@ -331,7 +412,10 @@ export default class DNSApi {
         'domainName': opts['domainName'],
         'ipAddress': opts['ipAddress'],
         'type': type,
-        'format': opts['format']
+        'format': opts['format'],
+        'cnameDepth': opts['cnameDepth'],
+        'relativeRecords': opts['relativeRecords'],
+        'isAuthoritative': opts['isAuthoritative']
       };
       let headerParams = {
       };
@@ -352,11 +436,14 @@ export default class DNSApi {
     /**
      * Live DNS Lookup
      * Real-time DNS record lookup. 1 credit per query.
-     * @param {String} type all or comma-separated: A,MX,NS,TXT,SOA,SPF,AAAA,CNAME
+     * @param {String} type all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.
      * @param {Object} opts Optional parameters
      * @param {String} opts.domainName 
      * @param {String} opts.ipAddress Use for PTR lookups
      * @param {module:model/String} opts.format  (default to 'json')
+     * @param {Number} opts.cnameDepth How many CNAME links to follow before returning the records they point at, from 0 (the default) to 15. Any other value is refused with 400. Even at 0, a normal lookup also returns the addresses at the end of an alias chain. Set relativeRecords=false or isAuthoritative=true to leave them out. (default to 0)
+     * @param {Boolean} opts.relativeRecords Keeps the records picked up for other names along the way, such as a CNAME target's own records. Set false to return only the records whose name is the queried domain itself. PTR records are kept either way. (default to true)
+     * @param {Boolean} opts.isAuthoritative Set true to read the records from the zone's own nameservers instead of a recursive resolver, so every TTL is the zone's full value rather than what is left of a cached copy. A name that is an alias into another zone then returns its CNAME and no address, because that is all the zone holds: pass cnameDepth to follow it. Answers read this way are not added to the DNS history database. (default to false)
      * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with data of type {@link module:model/DnsResponse}
      */
     dnsLive(type, opts) {
@@ -370,7 +457,7 @@ export default class DNSApi {
     /**
      * Reverse DNS Lookup
      * Search domains by IP or DNS value. 5 credits per page.
-     * @param {String} value IP, CIDR, or record value
+     * @param {String} value What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.
      * @param {module:model/String} type 
      * @param {Object} opts Optional parameters
      * @param {Boolean} [exact = false)] Set true to match value exactly. Defaults to false, where value is treated as a pattern and '*' matches any characters. Ignored for A and AAAA records, which always match the IP.
@@ -420,7 +507,7 @@ export default class DNSApi {
     /**
      * Reverse DNS Lookup
      * Search domains by IP or DNS value. 5 credits per page.
-     * @param {String} value IP, CIDR, or record value
+     * @param {String} value What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.
      * @param {module:model/String} type 
      * @param {Object} opts Optional parameters
      * @param {Boolean} opts.exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and '*' matches any characters. Ignored for A and AAAA records, which always match the IP. (default to false)
@@ -440,7 +527,7 @@ export default class DNSApi {
     /**
      * Reverse DNS Lookup (v2.2)
      * Same search as /v2.1/dns/reverse. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 5 credits per page.
-     * @param {String} value IP, CIDR, or record value
+     * @param {String} value What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.
      * @param {module:model/String} type DNS record type to search by.
      * @param {Object} opts Optional parameters
      * @param {Boolean} [exact = false)] Set true to match value exactly. Defaults to false, where value is treated as a pattern and '*' matches any characters. Ignored for A and AAAA records, which always match the IP.
@@ -492,7 +579,7 @@ export default class DNSApi {
     /**
      * Reverse DNS Lookup (v2.2)
      * Same search as /v2.1/dns/reverse. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 5 credits per page.
-     * @param {String} value IP, CIDR, or record value
+     * @param {String} value What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.
      * @param {module:model/String} type DNS record type to search by.
      * @param {Object} opts Optional parameters
      * @param {Boolean} opts.exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and '*' matches any characters. Ignored for A and AAAA records, which always match the IP. (default to false)
@@ -513,7 +600,7 @@ export default class DNSApi {
     /**
      * Reverse DNS Lookup (v2.3)
      * Same search as /v2.2/dns/reverse, with a bounded total. Counting every match of a broad search can take minutes, so from v2.3 the count stops at 10,000 and totalRecordsCapped reports whether it did. When totalRecordsCapped is true the real total is higher than totalRecords and totalPages is capped with it. Earlier versions still return the exact total. A query that runs past the server time limit returns HTTP 408. 5 credits per page.
-     * @param {String} value IP, CIDR, or record value
+     * @param {String} value What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.
      * @param {module:model/String} type DNS record type to search by.
      * @param {Object} opts Optional parameters
      * @param {Boolean} [exact = false)] Set true to match value exactly. Defaults to false, where value is treated as a pattern and '*' matches any characters. Ignored for A and AAAA records, which always match the IP.
@@ -565,7 +652,7 @@ export default class DNSApi {
     /**
      * Reverse DNS Lookup (v2.3)
      * Same search as /v2.2/dns/reverse, with a bounded total. Counting every match of a broad search can take minutes, so from v2.3 the count stops at 10,000 and totalRecordsCapped reports whether it did. When totalRecordsCapped is true the real total is higher than totalRecords and totalPages is capped with it. Earlier versions still return the exact total. A query that runs past the server time limit returns HTTP 408. 5 credits per page.
-     * @param {String} value IP, CIDR, or record value
+     * @param {String} value What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.
      * @param {module:model/String} type DNS record type to search by.
      * @param {Object} opts Optional parameters
      * @param {Boolean} opts.exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and '*' matches any characters. Ignored for A and AAAA records, which always match the IP. (default to false)
@@ -577,6 +664,79 @@ export default class DNSApi {
      */
     dnsReverseV23(value, type, opts) {
       return this.dnsReverseV23WithHttpInfo(value, type, opts)
+        .then(function(response_and_data) {
+          return response_and_data.data;
+        });
+    }
+
+
+    /**
+     * Reverse DNS Lookup (v2.4)
+     * Same search as /v2.3/dns/reverse. Every record carries its own firstSeen and lastSeen, and the dates of an entry span all of its records. The total still stops at 10,000 and totalRecordsCapped reports whether it did. A search without matches and a page after the last one both return HTTP 404. 5 credits per page.
+     * @param {String} value What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.
+     * @param {module:model/String} type DNS record type to search by.
+     * @param {Object} opts Optional parameters
+     * @param {Boolean} [exact = false)] Set true to match value exactly. Defaults to false, where value is treated as a pattern and '*' matches any characters. Ignored for A and AAAA records, which always match the IP.
+     * @param {Number} [page = 1)] Page of results to return. Defaults to 1.
+     * @param {module:model/String} [sort] Sort direction. Omit to leave the results unsorted.
+     * @param {module:model/String} [sortBy = 'lastSeen')] Field to sort on. Only applies when sort is given.
+     * @param {module:model/String} [format = 'json')] 
+     * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing data of type {@link module:model/ReverseDnsResponseV24} and HTTP response
+     */
+    dnsReverseV24WithHttpInfo(value, type, opts) {
+      opts = opts || {};
+      let postBody = null;
+      // verify the required parameter 'value' is set
+      if (value === undefined || value === null) {
+        throw new Error("Missing the required parameter 'value' when calling dnsReverseV24");
+      }
+      // verify the required parameter 'type' is set
+      if (type === undefined || type === null) {
+        throw new Error("Missing the required parameter 'type' when calling dnsReverseV24");
+      }
+
+      let pathParams = {
+      };
+      let queryParams = {
+        'value': value,
+        'type': type,
+        'exact': opts['exact'],
+        'page': opts['page'],
+        'sort': opts['sort'],
+        'sortBy': opts['sortBy'],
+        'format': opts['format']
+      };
+      let headerParams = {
+      };
+      let formParams = {
+      };
+
+      let authNames = ['ApiKeyAuth'];
+      let contentTypes = [];
+      let accepts = ['application/json'];
+      let returnType = ReverseDnsResponseV24;
+      return this.apiClient.callApi(
+        '/v2.4/dns/reverse', 'GET',
+        pathParams, queryParams, headerParams, formParams, postBody,
+        authNames, contentTypes, accepts, returnType, null
+      );
+    }
+
+    /**
+     * Reverse DNS Lookup (v2.4)
+     * Same search as /v2.3/dns/reverse. Every record carries its own firstSeen and lastSeen, and the dates of an entry span all of its records. The total still stops at 10,000 and totalRecordsCapped reports whether it did. A search without matches and a page after the last one both return HTTP 404. 5 credits per page.
+     * @param {String} value What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.
+     * @param {module:model/String} type DNS record type to search by.
+     * @param {Object} opts Optional parameters
+     * @param {Boolean} opts.exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and '*' matches any characters. Ignored for A and AAAA records, which always match the IP. (default to false)
+     * @param {Number} opts.page Page of results to return. Defaults to 1. (default to 1)
+     * @param {module:model/String} opts.sort Sort direction. Omit to leave the results unsorted.
+     * @param {module:model/String} opts.sortBy Field to sort on. Only applies when sort is given. (default to 'lastSeen')
+     * @param {module:model/String} opts.format  (default to 'json')
+     * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with data of type {@link module:model/ReverseDnsResponseV24}
+     */
+    dnsReverseV24(value, type, opts) {
+      return this.dnsReverseV24WithHttpInfo(value, type, opts)
         .then(function(response_and_data) {
           return response_and_data.data;
         });

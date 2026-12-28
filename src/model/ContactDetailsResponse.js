@@ -17,7 +17,7 @@ import ContactDetail from './ContactDetail';
 /**
  * The ContactDetailsResponse model module.
  * @module model/ContactDetailsResponse
- * @version 0.30.0
+ * @version 0.31.0
  */
 class ContactDetailsResponse {
     /**

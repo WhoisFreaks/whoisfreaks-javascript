@@ -19,7 +19,7 @@ import SslUnitInfo from './SslUnitInfo';
 /**
  * The SslCertificate model module.
  * @module model/SslCertificate
- * @version 0.30.0
+ * @version 0.31.0
  */
 class SslCertificate {
     /**

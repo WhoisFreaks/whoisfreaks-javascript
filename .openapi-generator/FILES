@@ -45,7 +45,9 @@ docs/DgaFeatures.md
 docs/DgaScore.md
 docs/DnsBulkRequest.md
 docs/DnsEntryV22.md
+docs/DnsEntryV24.md
 docs/DnsRecord.md
+docs/DnsRecordV24.md
 docs/DnsResponse.md
 docs/DomainAvailabilityApi.md
 docs/DomainAvailabilityItem.md
@@ -66,6 +68,7 @@ docs/GeolocationApi.md
 docs/GeolocationResponse.md
 docs/HistoricalDnsResponse.md
 docs/HistoricalDnsResponseV22.md
+docs/HistoricalDnsResponseV24.md
 docs/IPReputationApi.md
 docs/IPWHOISApi.md
 docs/InetNum.md
@@ -92,6 +95,7 @@ docs/ResellerContactV3.md
 docs/ReverseDnsResponse.md
 docs/ReverseDnsResponseV22.md
 docs/ReverseDnsResponseV23.md
+docs/ReverseDnsResponseV24.md
 docs/ReverseWhoisCountResponse.md
 docs/ReverseWhoisResponse.md
 docs/ReverseWhoisV3Response.md
@@ -194,7 +198,9 @@ src/model/DgaFeatures.js
 src/model/DgaScore.js
 src/model/DnsBulkRequest.js
 src/model/DnsEntryV22.js
+src/model/DnsEntryV24.js
 src/model/DnsRecord.js
+src/model/DnsRecordV24.js
 src/model/DnsResponse.js
 src/model/DomainAvailabilityItem.js
 src/model/DomainAvailabilityItemV3.js
@@ -212,6 +218,7 @@ src/model/GeoNetwork.js
 src/model/GeolocationResponse.js
 src/model/HistoricalDnsResponse.js
 src/model/HistoricalDnsResponseV22.js
+src/model/HistoricalDnsResponseV24.js
 src/model/InetNum.js
 src/model/IpLocation.js
 src/model/IpReputationResponse.js
@@ -236,6 +243,7 @@ src/model/ResellerContactV3.js
 src/model/ReverseDnsResponse.js
 src/model/ReverseDnsResponseV22.js
 src/model/ReverseDnsResponseV23.js
+src/model/ReverseDnsResponseV24.js
 src/model/ReverseWhoisCountResponse.js
 src/model/ReverseWhoisResponse.js
 src/model/ReverseWhoisV3Response.js
@@ -328,7 +336,9 @@ test/model/DgaFeatures.spec.js
 test/model/DgaScore.spec.js
 test/model/DnsBulkRequest.spec.js
 test/model/DnsEntryV22.spec.js
+test/model/DnsEntryV24.spec.js
 test/model/DnsRecord.spec.js
+test/model/DnsRecordV24.spec.js
 test/model/DnsResponse.spec.js
 test/model/DomainAvailabilityItem.spec.js
 test/model/DomainAvailabilityItemV3.spec.js
@@ -346,6 +356,7 @@ test/model/GeoNetwork.spec.js
 test/model/GeolocationResponse.spec.js
 test/model/HistoricalDnsResponse.spec.js
 test/model/HistoricalDnsResponseV22.spec.js
+test/model/HistoricalDnsResponseV24.spec.js
 test/model/InetNum.spec.js
 test/model/IpLocation.spec.js
 test/model/IpReputationResponse.spec.js
@@ -370,6 +381,7 @@ test/model/ResellerContactV3.spec.js
 test/model/ReverseDnsResponse.spec.js
 test/model/ReverseDnsResponseV22.spec.js
 test/model/ReverseDnsResponseV23.spec.js
+test/model/ReverseDnsResponseV24.spec.js
 test/model/ReverseWhoisCountResponse.spec.js
 test/model/ReverseWhoisResponse.spec.js
 test/model/ReverseWhoisV3Response.spec.js

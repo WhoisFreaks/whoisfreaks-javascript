@@ -17,7 +17,7 @@ import DateRangeStatus from './DateRangeStatus';
 /**
  * The NewlyStatus model module.
  * @module model/NewlyStatus
- * @version 0.30.0
+ * @version 0.31.0
  */
 class NewlyStatus {
     /**

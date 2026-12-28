@@ -88,6 +88,16 @@
         done();
       });
     });
+    describe('dnsHistoricalV24', function() {
+      it('should call dnsHistoricalV24 successfully', function(done) {
+        //uncomment below and update the code to test dnsHistoricalV24
+        //instance.dnsHistoricalV24(function(error) {
+        //  if (error) throw error;
+        //expect().to.be();
+        //});
+        done();
+      });
+    });
     describe('dnsLive', function() {
       it('should call dnsLive successfully', function(done) {
         //uncomment below and update the code to test dnsLive
@@ -122,6 +132,16 @@
       it('should call dnsReverseV23 successfully', function(done) {
         //uncomment below and update the code to test dnsReverseV23
         //instance.dnsReverseV23(function(error) {
+        //  if (error) throw error;
+        //expect().to.be();
+        //});
+        done();
+      });
+    });
+    describe('dnsReverseV24', function() {
+      it('should call dnsReverseV24 successfully', function(done) {
+        //uncomment below and update the code to test dnsReverseV24
+        //instance.dnsReverseV24(function(error) {
         //  if (error) throw error;
         //expect().to.be();
         //});

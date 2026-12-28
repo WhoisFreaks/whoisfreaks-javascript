@@ -8,10 +8,12 @@ Method | HTTP request | Description
 [**dnsHistorical**](DNSApi.md#dnsHistorical) | **GET** /v2.0/dns/historical | Historical DNS Lookup
 [**dnsHistoricalV22**](DNSApi.md#dnsHistoricalV22) | **GET** /v2.2/dns/historical | Historical DNS Lookup (v2.2)
 [**dnsHistoricalV23**](DNSApi.md#dnsHistoricalV23) | **GET** /v2.3/dns/historical | Historical DNS Lookup (v2.3)
+[**dnsHistoricalV24**](DNSApi.md#dnsHistoricalV24) | **GET** /v2.4/dns/historical | Historical DNS Lookup (v2.4)
 [**dnsLive**](DNSApi.md#dnsLive) | **GET** /v2.0/dns/live | Live DNS Lookup
 [**dnsReverse**](DNSApi.md#dnsReverse) | **GET** /v2.1/dns/reverse | Reverse DNS Lookup
 [**dnsReverseV22**](DNSApi.md#dnsReverseV22) | **GET** /v2.2/dns/reverse | Reverse DNS Lookup (v2.2)
 [**dnsReverseV23**](DNSApi.md#dnsReverseV23) | **GET** /v2.3/dns/reverse | Reverse DNS Lookup (v2.3)
+[**dnsReverseV24**](DNSApi.md#dnsReverseV24) | **GET** /v2.4/dns/reverse | Reverse DNS Lookup (v2.4)
 
 
 
@@ -38,7 +40,9 @@ let apiInstance = new WhoisFreaks.DNSApi();
 let type = "A,MX,TXT"; // String | 
 let dnsBulkRequest = new WhoisFreaks.DnsBulkRequest(); // DnsBulkRequest | 
 let opts = {
-  'format': "'json'" // String | 
+  'format': "'json'", // String | 
+  'cnameDepth': 0, // Number | How many CNAME links to follow before returning the records they point at, from 0 (the default) to 15. Any other value is refused with 400. Even at 0, a normal lookup also returns the addresses at the end of an alias chain. Set isAuthoritative=true to leave them out. Note the spelling: the single lookup endpoint names this cnameDepth.
+  'isAuthoritative': false // Boolean | Set true to read the records from each zone's own nameservers instead of a recursive resolver, so every TTL is the zone's full value rather than what is left of a cached copy. A name that is an alias into another zone then returns its CNAME and no address; pass cname_depth to follow it. Answers read this way are not added to the DNS history database.
 };
 apiInstance.dnsBulk(type, dnsBulkRequest, opts).then((data) => {
   console.log('API called successfully. Returned data: ' + data);
@@ -53,9 +57,11 @@ apiInstance.dnsBulk(type, dnsBulkRequest, opts).then((data) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **type** | **String**|  | [default to &#39;all&#39;]
+ **type** | **String**|  | 
  **dnsBulkRequest** | [**DnsBulkRequest**](DnsBulkRequest.md)|  | 
  **format** | **String**|  | [optional] [default to &#39;json&#39;]
+ **cnameDepth** | **Number**| How many CNAME links to follow before returning the records they point at, from 0 (the default) to 15. Any other value is refused with 400. Even at 0, a normal lookup also returns the addresses at the end of an alias chain. Set isAuthoritative&#x3D;true to leave them out. Note the spelling: the single lookup endpoint names this cnameDepth. | [optional] [default to 0]
+ **isAuthoritative** | **Boolean**| Set true to read the records from each zone&#39;s own nameservers instead of a recursive resolver, so every TTL is the zone&#39;s full value rather than what is left of a cached copy. A name that is an alias into another zone then returns its CNAME and no address; pass cname_depth to follow it. Answers read this way are not added to the DNS history database. | [optional] [default to false]
 
 ### Return type
 
@@ -111,7 +117,7 @@ apiInstance.dnsHistorical(domainName, type, opts).then((data) => {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **domainName** | **String**|  | 
- **type** | **String**|  | [default to &#39;all&#39;]
+ **type** | **String**|  | 
  **page** | **Number**|  | [optional] [default to 1]
  **format** | **String**|  | [optional] [default to &#39;json&#39;]
 
@@ -150,7 +156,7 @@ ApiKeyAuth.apiKey = 'YOUR API KEY';
 
 let apiInstance = new WhoisFreaks.DNSApi();
 let domainName = "whoisfreaks.com"; // String | Domain to look up.
-let type = "A,MX,TXT"; // String | Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.
+let type = "A,MX,TXT"; // String | all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.
 let opts = {
   'page': 1, // Number | Page of results to return. Defaults to 1.
   'sort': "sort_example", // String | Sort direction. Omit to leave the results unsorted.
@@ -171,7 +177,7 @@ apiInstance.dnsHistoricalV22(domainName, type, opts).then((data) => {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **domainName** | **String**| Domain to look up. | 
- **type** | **String**| Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all. | [default to &#39;all&#39;]
+ **type** | **String**| all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400. | 
  **page** | **Number**| Page of results to return. Defaults to 1. | [optional] [default to 1]
  **sort** | **String**| Sort direction. Omit to leave the results unsorted. | [optional] 
  **sortBy** | **String**| Field to sort on. Only applies when sort is given. | [optional] [default to &#39;lastSeen&#39;]
@@ -212,7 +218,7 @@ ApiKeyAuth.apiKey = 'YOUR API KEY';
 
 let apiInstance = new WhoisFreaks.DNSApi();
 let domainName = "whoisfreaks.com"; // String | Domain to look up.
-let type = "A,MX,TXT"; // String | Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.
+let type = "A,MX,TXT"; // String | all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.
 let opts = {
   'page': 1, // Number | Page of results to return. Defaults to 1.
   'sort': "sort_example", // String | Sort direction. Omit to leave the results unsorted.
@@ -233,7 +239,7 @@ apiInstance.dnsHistoricalV23(domainName, type, opts).then((data) => {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **domainName** | **String**| Domain to look up. | 
- **type** | **String**| Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all. | [default to &#39;all&#39;]
+ **type** | **String**| all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400. | 
  **page** | **Number**| Page of results to return. Defaults to 1. | [optional] [default to 1]
  **sort** | **String**| Sort direction. Omit to leave the results unsorted. | [optional] 
  **sortBy** | **String**| Field to sort on. Only applies when sort is given. | [optional] [default to &#39;lastSeen&#39;]
@@ -242,6 +248,68 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**HistoricalDnsResponseV22**](HistoricalDnsResponseV22.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## dnsHistoricalV24
+
+> HistoricalDnsResponseV24 dnsHistoricalV24(domainName, type, opts)
+
+Historical DNS Lookup (v2.4)
+
+Every record carries its own firstSeen and lastSeen. An entry still groups the records last seen on the same day, and its firstSeen is the earliest one among them. Up to v2.3 only the entry had dates, so records that shared a last seen day also shared one firstSeen. A name without history and a page after the last one both return HTTP 404. 2 credits per page (100 records/page).
+
+### Example
+
+```javascript
+import WhoisFreaks from 'whoisfreaks-js';
+let defaultClient = WhoisFreaks.ApiClient.instance;
+// Configure API key authorization: ApiKeyAuth
+let ApiKeyAuth = defaultClient.authentications['ApiKeyAuth'];
+ApiKeyAuth.apiKey = 'YOUR API KEY';
+// Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+//ApiKeyAuth.apiKeyPrefix = 'Token';
+
+let apiInstance = new WhoisFreaks.DNSApi();
+let domainName = "whoisfreaks.com"; // String | Domain to look up.
+let type = "A,MX,TXT"; // String | all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.
+let opts = {
+  'page': 1, // Number | Page of results to return. Defaults to 1.
+  'sort': "sort_example", // String | Sort direction. Omit to leave the results unsorted.
+  'sortBy': "'lastSeen'", // String | Field to sort on. Only applies when sort is given.
+  'format': "'json'" // String | 
+};
+apiInstance.dnsHistoricalV24(domainName, type, opts).then((data) => {
+  console.log('API called successfully. Returned data: ' + data);
+}, (error) => {
+  console.error(error);
+});
+
+```
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **domainName** | **String**| Domain to look up. | 
+ **type** | **String**| all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400. | 
+ **page** | **Number**| Page of results to return. Defaults to 1. | [optional] [default to 1]
+ **sort** | **String**| Sort direction. Omit to leave the results unsorted. | [optional] 
+ **sortBy** | **String**| Field to sort on. Only applies when sort is given. | [optional] [default to &#39;lastSeen&#39;]
+ **format** | **String**|  | [optional] [default to &#39;json&#39;]
+
+### Return type
+
+[**HistoricalDnsResponseV24**](HistoricalDnsResponseV24.md)
 
 ### Authorization
 
@@ -273,11 +341,14 @@ ApiKeyAuth.apiKey = 'YOUR API KEY';
 //ApiKeyAuth.apiKeyPrefix = 'Token';
 
 let apiInstance = new WhoisFreaks.DNSApi();
-let type = "A,MX,TXT"; // String | all or comma-separated: A,MX,NS,TXT,SOA,SPF,AAAA,CNAME
+let type = "A,MX,TXT"; // String | all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.
 let opts = {
   'domainName': "whoisfreaks.com", // String | 
   'ipAddress': "8.8.8.8", // String | Use for PTR lookups
-  'format': "'json'" // String | 
+  'format': "'json'", // String | 
+  'cnameDepth': 1, // Number | How many CNAME links to follow before returning the records they point at, from 0 (the default) to 15. Any other value is refused with 400. Even at 0, a normal lookup also returns the addresses at the end of an alias chain. Set relativeRecords=false or isAuthoritative=true to leave them out.
+  'relativeRecords': true, // Boolean | Keeps the records picked up for other names along the way, such as a CNAME target's own records. Set false to return only the records whose name is the queried domain itself. PTR records are kept either way.
+  'isAuthoritative': false // Boolean | Set true to read the records from the zone's own nameservers instead of a recursive resolver, so every TTL is the zone's full value rather than what is left of a cached copy. A name that is an alias into another zone then returns its CNAME and no address, because that is all the zone holds: pass cnameDepth to follow it. Answers read this way are not added to the DNS history database.
 };
 apiInstance.dnsLive(type, opts).then((data) => {
   console.log('API called successfully. Returned data: ' + data);
@@ -292,10 +363,13 @@ apiInstance.dnsLive(type, opts).then((data) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **type** | **String**| all or comma-separated: A,MX,NS,TXT,SOA,SPF,AAAA,CNAME | [default to &#39;all&#39;]
+ **type** | **String**| all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400. | 
  **domainName** | **String**|  | [optional] 
  **ipAddress** | **String**| Use for PTR lookups | [optional] 
  **format** | **String**|  | [optional] [default to &#39;json&#39;]
+ **cnameDepth** | **Number**| How many CNAME links to follow before returning the records they point at, from 0 (the default) to 15. Any other value is refused with 400. Even at 0, a normal lookup also returns the addresses at the end of an alias chain. Set relativeRecords&#x3D;false or isAuthoritative&#x3D;true to leave them out. | [optional] [default to 0]
+ **relativeRecords** | **Boolean**| Keeps the records picked up for other names along the way, such as a CNAME target&#39;s own records. Set false to return only the records whose name is the queried domain itself. PTR records are kept either way. | [optional] [default to true]
+ **isAuthoritative** | **Boolean**| Set true to read the records from the zone&#39;s own nameservers instead of a recursive resolver, so every TTL is the zone&#39;s full value rather than what is left of a cached copy. A name that is an alias into another zone then returns its CNAME and no address, because that is all the zone holds: pass cnameDepth to follow it. Answers read this way are not added to the DNS history database. | [optional] [default to false]
 
 ### Return type
 
@@ -331,7 +405,7 @@ ApiKeyAuth.apiKey = 'YOUR API KEY';
 //ApiKeyAuth.apiKeyPrefix = 'Token';
 
 let apiInstance = new WhoisFreaks.DNSApi();
-let value = "8.8.8.8"; // String | IP, CIDR, or record value
+let value = "8.8.8.8"; // String | What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.
 let type = "type_example"; // String | 
 let opts = {
   'exact': false, // Boolean | Set true to match value exactly. Defaults to false, where value is treated as a pattern and '*' matches any characters. Ignored for A and AAAA records, which always match the IP.
@@ -352,7 +426,7 @@ apiInstance.dnsReverse(value, type, opts).then((data) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **value** | **String**| IP, CIDR, or record value | 
+ **value** | **String**| What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server. | 
  **type** | **String**|  | 
  **exact** | **Boolean**| Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. | [optional] [default to false]
  **page** | **Number**|  | [optional] [default to 1]
@@ -393,7 +467,7 @@ ApiKeyAuth.apiKey = 'YOUR API KEY';
 //ApiKeyAuth.apiKeyPrefix = 'Token';
 
 let apiInstance = new WhoisFreaks.DNSApi();
-let value = "8.8.8.8"; // String | IP, CIDR, or record value
+let value = "8.8.8.8"; // String | What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.
 let type = "type_example"; // String | DNS record type to search by.
 let opts = {
   'exact': false, // Boolean | Set true to match value exactly. Defaults to false, where value is treated as a pattern and '*' matches any characters. Ignored for A and AAAA records, which always match the IP.
@@ -415,7 +489,7 @@ apiInstance.dnsReverseV22(value, type, opts).then((data) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **value** | **String**| IP, CIDR, or record value | 
+ **value** | **String**| What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server. | 
  **type** | **String**| DNS record type to search by. | 
  **exact** | **Boolean**| Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. | [optional] [default to false]
  **page** | **Number**| Page of results to return. Defaults to 1. | [optional] [default to 1]
@@ -457,7 +531,7 @@ ApiKeyAuth.apiKey = 'YOUR API KEY';
 //ApiKeyAuth.apiKeyPrefix = 'Token';
 
 let apiInstance = new WhoisFreaks.DNSApi();
-let value = "8.8.8.8"; // String | IP, CIDR, or record value
+let value = "8.8.8.8"; // String | What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.
 let type = "type_example"; // String | DNS record type to search by.
 let opts = {
   'exact': false, // Boolean | Set true to match value exactly. Defaults to false, where value is treated as a pattern and '*' matches any characters. Ignored for A and AAAA records, which always match the IP.
@@ -479,7 +553,7 @@ apiInstance.dnsReverseV23(value, type, opts).then((data) => {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **value** | **String**| IP, CIDR, or record value | 
+ **value** | **String**| What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server. | 
  **type** | **String**| DNS record type to search by. | 
  **exact** | **Boolean**| Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. | [optional] [default to false]
  **page** | **Number**| Page of results to return. Defaults to 1. | [optional] [default to 1]
@@ -490,6 +564,70 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**ReverseDnsResponseV23**](ReverseDnsResponseV23.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## dnsReverseV24
+
+> ReverseDnsResponseV24 dnsReverseV24(value, type, opts)
+
+Reverse DNS Lookup (v2.4)
+
+Same search as /v2.3/dns/reverse. Every record carries its own firstSeen and lastSeen, and the dates of an entry span all of its records. The total still stops at 10,000 and totalRecordsCapped reports whether it did. A search without matches and a page after the last one both return HTTP 404. 5 credits per page.
+
+### Example
+
+```javascript
+import WhoisFreaks from 'whoisfreaks-js';
+let defaultClient = WhoisFreaks.ApiClient.instance;
+// Configure API key authorization: ApiKeyAuth
+let ApiKeyAuth = defaultClient.authentications['ApiKeyAuth'];
+ApiKeyAuth.apiKey = 'YOUR API KEY';
+// Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+//ApiKeyAuth.apiKeyPrefix = 'Token';
+
+let apiInstance = new WhoisFreaks.DNSApi();
+let value = "8.8.8.8"; // String | What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.
+let type = "type_example"; // String | DNS record type to search by.
+let opts = {
+  'exact': false, // Boolean | Set true to match value exactly. Defaults to false, where value is treated as a pattern and '*' matches any characters. Ignored for A and AAAA records, which always match the IP.
+  'page': 1, // Number | Page of results to return. Defaults to 1.
+  'sort': "sort_example", // String | Sort direction. Omit to leave the results unsorted.
+  'sortBy': "'lastSeen'", // String | Field to sort on. Only applies when sort is given.
+  'format': "'json'" // String | 
+};
+apiInstance.dnsReverseV24(value, type, opts).then((data) => {
+  console.log('API called successfully. Returned data: ' + data);
+}, (error) => {
+  console.error(error);
+});
+
+```
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **value** | **String**| What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server. | 
+ **type** | **String**| DNS record type to search by. | 
+ **exact** | **Boolean**| Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. | [optional] [default to false]
+ **page** | **Number**| Page of results to return. Defaults to 1. | [optional] [default to 1]
+ **sort** | **String**| Sort direction. Omit to leave the results unsorted. | [optional] 
+ **sortBy** | **String**| Field to sort on. Only applies when sort is given. | [optional] [default to &#39;lastSeen&#39;]
+ **format** | **String**|  | [optional] [default to &#39;json&#39;]
+
+### Return type
+
+[**ReverseDnsResponseV24**](ReverseDnsResponseV24.md)
 
 ### Authorization
 

@@ -20,7 +20,7 @@ import ErrorResponse from '../model/ErrorResponse';
 /**
 * Account service.
 * @module api/AccountApi
-* @version 0.30.0
+* @version 0.31.0
 */
 export default class AccountApi {
 
