@@ -20,7 +20,7 @@ import TyposquattingResponse from '../model/TyposquattingResponse';
 /**
 * Typosquatting service.
 * @module api/TyposquattingApi
-* @version 0.29.0
+* @version 0.30.0
 */
 export default class TyposquattingApi {
 
@@ -100,6 +100,7 @@ export default class TyposquattingApi {
      * @param {String} [keyword] 
      * @param {String} [pattern] 
      * @param {String} [pageToken] 
+     * @param {Boolean} [includeCombos = false)] Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page.
      * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing data of type {@link module:model/TyposquattingResponse} and HTTP response
      */
     typosquattingWithHttpInfo(opts) {
@@ -111,7 +112,8 @@ export default class TyposquattingApi {
       let queryParams = {
         'keyword': opts['keyword'],
         'pattern': opts['pattern'],
-        'pageToken': opts['pageToken']
+        'pageToken': opts['pageToken'],
+        'includeCombos': opts['includeCombos']
       };
       let headerParams = {
       };
@@ -136,6 +138,7 @@ export default class TyposquattingApi {
      * @param {String} opts.keyword 
      * @param {String} opts.pattern 
      * @param {String} opts.pageToken 
+     * @param {Boolean} opts.includeCombos Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page. (default to false)
      * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with data of type {@link module:model/TyposquattingResponse}
      */
     typosquatting(opts) {

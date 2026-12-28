@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The EligibilityInfoV3 model module.
  * @module model/EligibilityInfoV3
- * @version 0.29.0
+ * @version 0.30.0
  */
 class EligibilityInfoV3 {
     /**

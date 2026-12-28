@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The PersonalInformation model module.
  * @module model/PersonalInformation
- * @version 0.29.0
+ * @version 0.30.0
  */
 class PersonalInformation {
     /**

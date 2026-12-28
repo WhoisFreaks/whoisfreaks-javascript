@@ -90,7 +90,8 @@ let apiInstance = new WhoisFreaks.TyposquattingApi();
 let opts = {
   'keyword': "whoisfreaks", // String | 
   'pattern': "whois*", // String | 
-  'pageToken': "pageToken_example" // String | 
+  'pageToken': "pageToken_example", // String | 
+  'includeCombos': false // Boolean | Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page.
 };
 apiInstance.typosquatting(opts).then((data) => {
   console.log('API called successfully. Returned data: ' + data);
@@ -108,6 +109,7 @@ Name | Type | Description  | Notes
  **keyword** | **String**|  | [optional] 
  **pattern** | **String**|  | [optional] 
  **pageToken** | **String**|  | [optional] 
+ **includeCombos** | **Boolean**| Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page. | [optional] [default to false]
 
 ### Return type
 

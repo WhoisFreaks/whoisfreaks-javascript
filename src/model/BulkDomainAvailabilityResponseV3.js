@@ -17,7 +17,7 @@ import DomainAvailabilityItemV3 from './DomainAvailabilityItemV3';
 /**
  * The BulkDomainAvailabilityResponseV3 model module.
  * @module model/BulkDomainAvailabilityResponseV3
- * @version 0.29.0
+ * @version 0.30.0
  */
 class BulkDomainAvailabilityResponseV3 {
     /**

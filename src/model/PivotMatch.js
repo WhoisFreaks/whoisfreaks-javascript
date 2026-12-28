@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The PivotMatch model module.
  * @module model/PivotMatch
- * @version 0.29.0
+ * @version 0.30.0
  */
 class PivotMatch {
     /**

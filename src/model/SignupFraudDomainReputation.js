@@ -17,7 +17,7 @@ import SignupFraudDomainReputationPivotMatchesInner from './SignupFraudDomainRep
 /**
  * The SignupFraudDomainReputation model module.
  * @module model/SignupFraudDomainReputation
- * @version 0.29.0
+ * @version 0.30.0
  */
 class SignupFraudDomainReputation {
     /**
