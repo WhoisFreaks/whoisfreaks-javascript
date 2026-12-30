@@ -17,7 +17,7 @@ import DnsEntryV24 from './DnsEntryV24';
 /**
  * The ReverseDnsResponseV24 model module.
  * @module model/ReverseDnsResponseV24
- * @version 0.31.0
+ * @version 0.32.0
  */
 class ReverseDnsResponseV24 {
     /**

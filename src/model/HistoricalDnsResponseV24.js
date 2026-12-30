@@ -17,7 +17,7 @@ import DnsEntryV24 from './DnsEntryV24';
 /**
  * The HistoricalDnsResponseV24 model module.
  * @module model/HistoricalDnsResponseV24
- * @version 0.31.0
+ * @version 0.32.0
  */
 class HistoricalDnsResponseV24 {
     /**

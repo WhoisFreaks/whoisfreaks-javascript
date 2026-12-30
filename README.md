@@ -162,6 +162,27 @@ async function main() {
 main();
 ```
 
+Reverse WHOIS v3 searches by registrant email and returns 50 domains per page, each with its full WHOIS record. It moves between pages with a token instead of a page number. `paginateByToken` follows the token for you and requests the next page only when you reach it. Each page costs 5 credits, so set `maxPages` to cap the spend.
+
+```javascript
+async function main() {
+  const whois = new WhoisFreaks.WHOISApi();
+  const records = WhoisFreaks.paginateByToken(
+    (pageToken) => whois.whoisReverseV3('*@example.com', { pageToken }),
+    (page) => ({ items: page.data, nextPageToken: page.nextPageToken }),
+    { maxPages: 5 },
+  );
+
+  for await (const record of records) {
+    console.log(record.domainName, record.expiryDate);
+  }
+}
+
+main();
+```
+
+`WhoisFreaks.paginate` does the same for endpoints that use page numbers.
+
 ## DNS lookup
 
 Pull live DNS records for a domain. Pass `all` or a comma-separated list of record types: `A`, `AAAA`, `MX`, `NS`, `TXT`, `SOA`, `SPF`, `CNAME`.
@@ -203,18 +224,36 @@ async function main() {
 main();
 ```
 
-To get the next page, pass the `nextPageToken` value from the response as `pageToken`, along with the same keyword or pattern.
+To get the next page, pass the `nextPageToken` value from the response as `pageToken`, along with the same keyword or pattern, or let `WhoisFreaks.paginateByToken` do it.
 
 ## Error handling
 
-Failed requests reject with a plain object rather than an `Error`. `error.status` holds the HTTP status code, `error.body` the parsed JSON error body and `error.response` the full HTTP response. A network failure or timeout has no `status`; the cause is in `error.error`.
+Failed requests reject with a subclass of `ApiError` that matches the HTTP status. `error.status` holds the HTTP status code, `error.body` the parsed JSON error body and `error.response` the full HTTP response.
+
+| Class | HTTP status |
+|---|---|
+| `BadRequestError` | 400 |
+| `UnauthorizedError` | 401 |
+| `ForbiddenError` | 403 |
+| `NotFoundError` | 404 |
+| `RateLimitError` | 429 |
+| `ServerError` | 500 to 599 |
+| `ApiError` | any other status, and the base class of all the above |
+
+A network failure or timeout is a plain `ApiError` with no `status`; the cause is in `error.error`.
 
 ```javascript
 async function main() {
   try {
     const record = await new WhoisFreaks.WHOISApi().whoisLive('whoisfreaks.com');
   } catch (error) {
-    console.error(error.status, error.body);
+    if (error instanceof WhoisFreaks.NotFoundError) {
+      console.error('No record for this domain');
+    } else if (error instanceof WhoisFreaks.RateLimitError) {
+      console.error('Rate limit reached, try again later');
+    } else {
+      console.error(error.status, error.body);
+    }
   }
 }
 
@@ -235,6 +274,7 @@ All URIs are relative to `https://api.whoisfreaks.com`, except database file sta
 | WhoisFreaks.WHOISApi | [whoisHistory](docs/WHOISApi.md#whoishistory) | GET /v2.0/whois/history | Historical WHOIS records for a domain |
 | WhoisFreaks.WHOISApi | [whoisLive](docs/WHOISApi.md#whoislive) | GET /v2.0/whois/live | Live WHOIS Lookup |
 | WhoisFreaks.WHOISApi | [whoisReverse](docs/WHOISApi.md#whoisreverse) | GET /v2.0/whois/reverse | Reverse WHOIS lookup by keyword |
+| WhoisFreaks.WHOISApi | [whoisReverseV3](docs/WHOISApi.md#whoisreversev3) | GET /v3.0/whois/reverse | Reverse WHOIS lookup by email |
 | WhoisFreaks.ASNWHOISApi | [asnWhois](docs/ASNWHOISApi.md#asnwhois) | GET /v2.0/asn-whois | ASN WHOIS Lookup |
 | WhoisFreaks.IPWHOISApi | [ipWhois](docs/IPWHOISApi.md#ipwhois) | GET /v1.0/ip-whois | IP WHOIS Lookup |
 

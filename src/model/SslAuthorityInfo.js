@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SslAuthorityInfo model module.
  * @module model/SslAuthorityInfo
- * @version 0.31.0
+ * @version 0.32.0
  */
 class SslAuthorityInfo {
     /**

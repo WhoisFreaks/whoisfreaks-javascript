@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The GeoCompany model module.
  * @module model/GeoCompany
- * @version 0.31.0
+ * @version 0.32.0
  */
 class GeoCompany {
     /**

@@ -17,7 +17,7 @@ import DateRangeStatus from './DateRangeStatus';
 /**
  * The UpdateFrequencies model module.
  * @module model/UpdateFrequencies
- * @version 0.31.0
+ * @version 0.32.0
  */
 class UpdateFrequencies {
     /**

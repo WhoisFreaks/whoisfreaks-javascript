@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The WhoisOrganization model module.
  * @module model/WhoisOrganization
- * @version 0.31.0
+ * @version 0.32.0
  */
 class WhoisOrganization {
     /**

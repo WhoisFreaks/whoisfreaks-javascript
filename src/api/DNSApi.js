@@ -28,7 +28,7 @@ import ReverseDnsResponseV24 from '../model/ReverseDnsResponseV24';
 /**
 * DNS service.
 * @module api/DNSApi
-* @version 0.31.0
+* @version 0.32.0
 */
 export default class DNSApi {
 

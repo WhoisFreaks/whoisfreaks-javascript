@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The TyposquatSubdomain model module.
  * @module model/TyposquatSubdomain
- * @version 0.31.0
+ * @version 0.32.0
  */
 class TyposquatSubdomain {
     /**

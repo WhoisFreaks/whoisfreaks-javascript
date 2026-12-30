@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The RegistrarInformationV3 model module.
  * @module model/RegistrarInformationV3
- * @version 0.31.0
+ * @version 0.32.0
  */
 class RegistrarInformationV3 {
     /**

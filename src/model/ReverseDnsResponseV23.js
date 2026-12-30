@@ -17,7 +17,7 @@ import DnsEntryV22 from './DnsEntryV22';
 /**
  * The ReverseDnsResponseV23 model module.
  * @module model/ReverseDnsResponseV23
- * @version 0.31.0
+ * @version 0.32.0
  */
 class ReverseDnsResponseV23 {
     /**

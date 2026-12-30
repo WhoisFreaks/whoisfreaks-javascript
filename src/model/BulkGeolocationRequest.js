@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The BulkGeolocationRequest model module.
  * @module model/BulkGeolocationRequest
- * @version 0.31.0
+ * @version 0.32.0
  */
 class BulkGeolocationRequest {
     /**

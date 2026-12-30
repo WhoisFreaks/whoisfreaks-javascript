@@ -17,7 +17,7 @@ import DnsRecordV24 from './DnsRecordV24';
 /**
  * The DnsEntryV24 model module.
  * @module model/DnsEntryV24
- * @version 0.31.0
+ * @version 0.32.0
  */
 class DnsEntryV24 {
     /**

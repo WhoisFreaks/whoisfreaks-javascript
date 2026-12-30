@@ -13,10 +13,11 @@
 
 
 import superagent from "superagent";
+import { createApiError } from "./errors";
 
 /**
 * @module ApiClient
-* @version 0.31.0
+* @version 0.32.0
 */
 
 /**
@@ -54,7 +55,7 @@ class ApiClient {
          * @default {}
          */
         this.defaultHeaders = {
-            'User-Agent': 'OpenAPI-Generator/0.31.0/Javascript'
+            'User-Agent': 'OpenAPI-Generator/0.32.0/Javascript'
         };
 
         /**
@@ -546,12 +547,12 @@ class ApiClient {
                         err.response = response;
                     }
                     if (!errorBody) {
-                        reject(err);
+                        reject(createApiError(err));
                         return;
                     }
                     errorBody.then((body) => {
                         err.body = body;
-                        reject(err);
+                        reject(createApiError(err));
                     });
                 });
             });
@@ -577,7 +578,7 @@ class ApiClient {
                     }
                     err.error = error;
 
-                    reject(err);
+                    reject(createApiError(err));
                 } else {
                     try {
                         var data = this.deserialize(response, returnType);

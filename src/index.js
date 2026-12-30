@@ -182,7 +182,7 @@ import WHOISApi from './api/WHOISApi';
 * </pre>
 * </p>
 * @module index
-* @version 0.31.0
+* @version 0.32.0
 */
 export {
     /**
@@ -1019,3 +1019,7 @@ export {
     */
     WHOISApi
 };
+
+export { ApiError, BadRequestError, UnauthorizedError, ForbiddenError,
+    NotFoundError, RateLimitError, ServerError } from './errors';
+export { paginate, paginateByToken } from './helpers';
