@@ -117,7 +117,9 @@ import TrustSignals from './model/TrustSignals';
 import TyposquatSubdomain from './model/TyposquatSubdomain';
 import TyposquatSubdomainsResponse from './model/TyposquatSubdomainsResponse';
 import TyposquattingDomain from './model/TyposquattingDomain';
+import TyposquattingDomainV31 from './model/TyposquattingDomainV31';
 import TyposquattingResponse from './model/TyposquattingResponse';
+import TyposquattingResponseV31 from './model/TyposquattingResponseV31';
 import UpdateFrequencies from './model/UpdateFrequencies';
 import WhoisHistoricalItem from './model/WhoisHistoricalItem';
 import WhoisHistoricalResponse from './model/WhoisHistoricalResponse';
@@ -182,7 +184,7 @@ import WHOISApi from './api/WHOISApi';
 * </pre>
 * </p>
 * @module index
-* @version 0.32.0
+* @version 0.33.0
 */
 export {
     /**
@@ -816,10 +818,22 @@ export {
     TyposquattingDomain,
 
     /**
+     * The TyposquattingDomainV31 model constructor.
+     * @property {module:model/TyposquattingDomainV31}
+     */
+    TyposquattingDomainV31,
+
+    /**
      * The TyposquattingResponse model constructor.
      * @property {module:model/TyposquattingResponse}
      */
     TyposquattingResponse,
+
+    /**
+     * The TyposquattingResponseV31 model constructor.
+     * @property {module:model/TyposquattingResponseV31}
+     */
+    TyposquattingResponseV31,
 
     /**
      * The UpdateFrequencies model constructor.

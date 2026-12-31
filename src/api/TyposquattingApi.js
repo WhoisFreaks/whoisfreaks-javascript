@@ -16,11 +16,12 @@ import ApiClient from "../ApiClient";
 import ErrorResponse from '../model/ErrorResponse';
 import TyposquatSubdomainsResponse from '../model/TyposquatSubdomainsResponse';
 import TyposquattingResponse from '../model/TyposquattingResponse';
+import TyposquattingResponseV31 from '../model/TyposquattingResponseV31';
 
 /**
 * Typosquatting service.
 * @module api/TyposquattingApi
-* @version 0.32.0
+* @version 0.33.0
 */
 export default class TyposquattingApi {
 
@@ -143,6 +144,62 @@ export default class TyposquattingApi {
      */
     typosquatting(opts) {
       return this.typosquattingWithHttpInfo(opts)
+        .then(function(response_and_data) {
+          return response_and_data.data;
+        });
+    }
+
+
+    /**
+     * Typosquatting Lookup with Variant Type (v3.1)
+     * Find registered domains that look like a brand. Same request, results and price as v3.0; v3.1 also returns variantType for each domain, which says what kind of lookalike it is. Pass either keyword or pattern, not both. 5 credits per page.
+     * @param {Object} opts Optional parameters
+     * @param {String} [keyword] Brand or label to find lookalike domains for. Pass either keyword or pattern, not both.
+     * @param {String} [pattern] Wildcard search string, where '*' matches any characters. Pass either keyword or pattern, not both.
+     * @param {String} [pageToken] Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern, and send includeCombos again if the first request used it.
+     * @param {Boolean} [includeCombos = false)] Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page.
+     * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing data of type {@link module:model/TyposquattingResponseV31} and HTTP response
+     */
+    typosquattingV31WithHttpInfo(opts) {
+      opts = opts || {};
+      let postBody = null;
+
+      let pathParams = {
+      };
+      let queryParams = {
+        'keyword': opts['keyword'],
+        'pattern': opts['pattern'],
+        'pageToken': opts['pageToken'],
+        'includeCombos': opts['includeCombos']
+      };
+      let headerParams = {
+      };
+      let formParams = {
+      };
+
+      let authNames = ['ApiKeyAuth'];
+      let contentTypes = [];
+      let accepts = ['application/json'];
+      let returnType = TyposquattingResponseV31;
+      return this.apiClient.callApi(
+        '/v3.1/domain/typos', 'GET',
+        pathParams, queryParams, headerParams, formParams, postBody,
+        authNames, contentTypes, accepts, returnType, null
+      );
+    }
+
+    /**
+     * Typosquatting Lookup with Variant Type (v3.1)
+     * Find registered domains that look like a brand. Same request, results and price as v3.0; v3.1 also returns variantType for each domain, which says what kind of lookalike it is. Pass either keyword or pattern, not both. 5 credits per page.
+     * @param {Object} opts Optional parameters
+     * @param {String} opts.keyword Brand or label to find lookalike domains for. Pass either keyword or pattern, not both.
+     * @param {String} opts.pattern Wildcard search string, where '*' matches any characters. Pass either keyword or pattern, not both.
+     * @param {String} opts.pageToken Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern, and send includeCombos again if the first request used it.
+     * @param {Boolean} opts.includeCombos Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page. (default to false)
+     * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with data of type {@link module:model/TyposquattingResponseV31}
+     */
+    typosquattingV31(opts) {
+      return this.typosquattingV31WithHttpInfo(opts)
         .then(function(response_and_data) {
           return response_and_data.data;
         });

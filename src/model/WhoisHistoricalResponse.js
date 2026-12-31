@@ -17,7 +17,7 @@ import WhoisHistoricalItem from './WhoisHistoricalItem';
 /**
  * The WhoisHistoricalResponse model module.
  * @module model/WhoisHistoricalResponse
- * @version 0.32.0
+ * @version 0.33.0
  */
 class WhoisHistoricalResponse {
     /**

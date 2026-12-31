@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SslCertificatePolicy model module.
  * @module model/SslCertificatePolicy
- * @version 0.32.0
+ * @version 0.33.0
  */
 class SslCertificatePolicy {
     /**

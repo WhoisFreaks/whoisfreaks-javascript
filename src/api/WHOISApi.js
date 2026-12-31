@@ -25,7 +25,7 @@ import WhoisResponse from '../model/WhoisResponse';
 /**
 * WHOIS service.
 * @module api/WHOISApi
-* @version 0.32.0
+* @version 0.33.0
 */
 export default class WHOISApi {
 

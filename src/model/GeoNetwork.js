@@ -18,7 +18,7 @@ import GeoCompany from './GeoCompany';
 /**
  * The GeoNetwork model module.
  * @module model/GeoNetwork
- * @version 0.32.0
+ * @version 0.33.0
  */
 class GeoNetwork {
     /**

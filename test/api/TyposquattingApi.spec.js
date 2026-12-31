@@ -68,6 +68,16 @@
         done();
       });
     });
+    describe('typosquattingV31', function() {
+      it('should call typosquattingV31 successfully', function(done) {
+        //uncomment below and update the code to test typosquattingV31
+        //instance.typosquattingV31(function(error) {
+        //  if (error) throw error;
+        //expect().to.be();
+        //});
+        done();
+      });
+    });
   });
 
 }));

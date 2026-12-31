@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The Currency model module.
  * @module model/Currency
- * @version 0.32.0
+ * @version 0.33.0
  */
 class Currency {
     /**

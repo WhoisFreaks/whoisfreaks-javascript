@@ -20,7 +20,7 @@ import IpSecurityNetwork from './IpSecurityNetwork';
 /**
  * The IpReputationResponse model module.
  * @module model/IpReputationResponse
- * @version 0.32.0
+ * @version 0.33.0
  */
 class IpReputationResponse {
     /**

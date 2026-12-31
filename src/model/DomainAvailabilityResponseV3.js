@@ -17,7 +17,7 @@ import DomainAvailabilityItemV3 from './DomainAvailabilityItemV3';
 /**
  * The DomainAvailabilityResponseV3 model module.
  * @module model/DomainAvailabilityResponseV3
- * @version 0.32.0
+ * @version 0.33.0
  */
 class DomainAvailabilityResponseV3 {
     /**

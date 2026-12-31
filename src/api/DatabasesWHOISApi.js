@@ -18,7 +18,7 @@ import ErrorResponse from '../model/ErrorResponse';
 /**
 * DatabasesWHOIS service.
 * @module api/DatabasesWHOISApi
-* @version 0.32.0
+* @version 0.33.0
 */
 export default class DatabasesWHOISApi {
 

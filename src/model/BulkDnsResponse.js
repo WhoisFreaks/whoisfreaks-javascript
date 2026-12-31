@@ -17,7 +17,7 @@ import DnsResponse from './DnsResponse';
 /**
  * The BulkDnsResponse model module.
  * @module model/BulkDnsResponse
- * @version 0.32.0
+ * @version 0.33.0
  */
 class BulkDnsResponse {
     /**

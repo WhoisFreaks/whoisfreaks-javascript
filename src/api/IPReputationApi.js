@@ -21,7 +21,7 @@ import IpReputationResponse from '../model/IpReputationResponse';
 /**
 * IPReputation service.
 * @module api/IPReputationApi
-* @version 0.32.0
+* @version 0.33.0
 */
 export default class IPReputationApi {
 

@@ -20,7 +20,7 @@ import ResellerContactV3 from './ResellerContactV3';
 /**
  * The WhoisRecordV3 model module.
  * @module model/WhoisRecordV3
- * @version 0.32.0
+ * @version 0.33.0
  */
 class WhoisRecordV3 {
     /**

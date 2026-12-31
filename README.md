@@ -296,6 +296,7 @@ All URIs are relative to `https://api.whoisfreaks.com`, except database file sta
 | WhoisFreaks.DomainAvailabilityApi | [bulkDomainAvailabilityV2](docs/DomainAvailabilityApi.md#bulkdomainavailabilityv2) | POST /v2.0/domain/availability | Bulk Domain Availability Check |
 | WhoisFreaks.DomainAvailabilityApi | [domainAvailabilityV2](docs/DomainAvailabilityApi.md#domainavailabilityv2) | GET /v2.0/domain/availability | Domain Availability Check with Suggestions |
 | WhoisFreaks.TyposquattingApi | [typosquatting](docs/TyposquattingApi.md#typosquatting) | GET /v3.0/domain/typos | Typosquatting Lookup |
+| WhoisFreaks.TyposquattingApi | [typosquattingV31](docs/TyposquattingApi.md#typosquattingv31) | GET /v3.1/domain/typos | Typosquatting Lookup with Variant Type (v3.1) |
 | WhoisFreaks.DomainReputationApi | [domainReputation](docs/DomainReputationApi.md#domainreputation) | GET /v1/domain/security | Domain Reputation Lookup |
 
 ### IP geolocation and reputation

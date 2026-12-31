@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The ContactDetail model module.
  * @module model/ContactDetail
- * @version 0.32.0
+ * @version 0.33.0
  */
 class ContactDetail {
     /**

@@ -131,7 +131,9 @@ docs/TyposquatSubdomain.md
 docs/TyposquatSubdomainsResponse.md
 docs/TyposquattingApi.md
 docs/TyposquattingDomain.md
+docs/TyposquattingDomainV31.md
 docs/TyposquattingResponse.md
+docs/TyposquattingResponseV31.md
 docs/UpdateFrequencies.md
 docs/WHOISApi.md
 docs/WhoisHistoricalItem.md
@@ -275,7 +277,9 @@ src/model/TrustSignals.js
 src/model/TyposquatSubdomain.js
 src/model/TyposquatSubdomainsResponse.js
 src/model/TyposquattingDomain.js
+src/model/TyposquattingDomainV31.js
 src/model/TyposquattingResponse.js
+src/model/TyposquattingResponseV31.js
 src/model/UpdateFrequencies.js
 src/model/WhoisHistoricalItem.js
 src/model/WhoisHistoricalResponse.js
@@ -413,7 +417,9 @@ test/model/TrustSignals.spec.js
 test/model/TyposquatSubdomain.spec.js
 test/model/TyposquatSubdomainsResponse.spec.js
 test/model/TyposquattingDomain.spec.js
+test/model/TyposquattingDomainV31.spec.js
 test/model/TyposquattingResponse.spec.js
+test/model/TyposquattingResponseV31.spec.js
 test/model/UpdateFrequencies.spec.js
 test/model/WhoisHistoricalItem.spec.js
 test/model/WhoisHistoricalResponse.spec.js

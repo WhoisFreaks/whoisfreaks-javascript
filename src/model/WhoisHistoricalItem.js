@@ -21,7 +21,7 @@ import ResellerContact from './ResellerContact';
 /**
  * The WhoisHistoricalItem model module.
  * @module model/WhoisHistoricalItem
- * @version 0.32.0
+ * @version 0.33.0
  */
 class WhoisHistoricalItem {
     /**

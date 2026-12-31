@@ -17,7 +17,7 @@ import BulkWhoisItem from './BulkWhoisItem';
 /**
  * The BulkWhoisResponse model module.
  * @module model/BulkWhoisResponse
- * @version 0.32.0
+ * @version 0.33.0
  */
 class BulkWhoisResponse {
     /**

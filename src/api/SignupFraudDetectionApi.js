@@ -20,7 +20,7 @@ import SignupFraudResponse from '../model/SignupFraudResponse';
 /**
 * SignupFraudDetection service.
 * @module api/SignupFraudDetectionApi
-* @version 0.32.0
+* @version 0.33.0
 */
 export default class SignupFraudDetectionApi {
 

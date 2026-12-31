@@ -17,7 +17,7 @@ import { createApiError } from "./errors";
 
 /**
 * @module ApiClient
-* @version 0.32.0
+* @version 0.33.0
 */
 
 /**
@@ -55,7 +55,7 @@ class ApiClient {
          * @default {}
          */
         this.defaultHeaders = {
-            'User-Agent': 'OpenAPI-Generator/0.32.0/Javascript'
+            'User-Agent': 'OpenAPI-Generator/0.33.0/Javascript'
         };
 
         /**
